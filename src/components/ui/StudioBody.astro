@@ -1,0 +1,104 @@
+---
+import { apps } from "../../data/apps";
+
+interface Props {
+  paragraphs: string[];
+}
+const { paragraphs } = Astro.props;
+
+const stats = [
+  { value: "2024", label: "Established" },
+  { value: String(apps.length), label: "Published apps" },
+  { value: "Istanbul", label: "HQ & development" },
+];
+---
+
+<section class="wrap studio rule-t">
+  <div class="studio__text" data-reveal>
+    <h2 class="h2">Refined simplicity.</h2>
+    {paragraphs.map((p) => <p class="body-copy">{p}</p>)}
+    <a href="/contact" class="btn">Contact us <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+
+  <dl class="studio__stats" data-reveal style="--delay:.08s">
+    {stats.map((s) => (
+      <div class="stat">
+        <dt class="label">{s.label}</dt>
+        <dd>{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="section wrap principles rule-t">
+  <div class="section-head">
+    <h2 class="h3">How we work</h2>
+    <span class="label">Principles</span>
+  </div>
+  <ol class="principles__list">
+    <li data-reveal><span class="label">01</span><h3>Quiet software</h3><p>Nothing on screen that doesn't earn its place. No noise, no dark patterns.</p></li>
+    <li data-reveal style="--delay:.05s"><span class="label">02</span><h3>Native first</h3><p>Built with the platform, not against it — fast, familiar and at home on every device.</p></li>
+    <li data-reveal style="--delay:.1s"><span class="label">03</span><h3>Privacy by default</h3><p>Your data stays on your device or in your own iCloud wherever possible.</p></li>
+    <li data-reveal style="--delay:.15s"><span class="label">04</span><h3>Made to last</h3><p>Clean code and intentional design that ages well, update after update.</p></li>
+  </ol>
+</section>
+
+<style>
+  .studio {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(48px, 8vw, 120px);
+    padding-top: clamp(48px, 6vw, 80px);
+    padding-bottom: clamp(80px, 10vw, 140px);
+  }
+  .studio__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .studio__text .h2 { margin-bottom: 8px; }
+  .studio__text .btn { margin-top: 16px; }
+
+  .studio__stats { margin: 0; align-self: start; border-top: 1px solid var(--line); }
+  .stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.3s var(--ease);
+  }
+  .stat:hover { border-bottom-color: var(--fg); }
+  .stat dd {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .principles__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .principles__list li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-raise);
+  }
+  .principles__list h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-top: 32px; }
+  .principles__list p { color: var(--fg-2); font-size: 15px; line-height: 1.55; }
+
+  @media (max-width: 1000px) {
+    .studio { grid-template-columns: 1fr; }
+    .principles__list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .principles__list { grid-template-columns: 1fr; }
+  }
+</style>

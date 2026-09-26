@@ -1,206 +1,68 @@
 ---
-import Header from "../../components/company/CompanyHeader.astro";
-import Footer from "../../components/company/CompanyFooter.astro";
+import LegalLayout from "../../layouts/LegalLayout.astro";
 
 const LAST_UPDATED = "January 28, 2026";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LEGAL & TRANSPARENCY | WORD CHAIN X</title>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+<LegalLayout
+  slug="wordchainx"
+  dateLabel="Last updated"
+  date={LAST_UPDATED}
+  title="Legal &<br/>transparency"
+  intro="Our commitment to a private, ad-free experience. Understand how Word Chain X works."
+  toc={[{"href": "#privacy", "label": "Zero Data Policy"}, {"href": "#purchases", "label": "In-App Purchases"}, {"href": "#ads", "label": "Ad-Free Guarantee"}, {"href": "#terms", "label": "Terms of Service"}]}
+>
+    <article id="privacy" class="legal-card">
+      <h2 class="section-title">Data Privacy: Zero Collection</h2>
 
-    <style>
-      :root {
-        --color-bg: #000000;
-        --color-text: #FFFFFF;
-        --color-muted: #888888;
-        --color-border: #222222;
-      }
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-
-      body {
-        margin: 0;
-        background-color: var(--color-bg);
-        color: var(--color-text);
-        font-family: 'Raleway', sans-serif;
-        -webkit-font-smoothing: antialiased;
-        line-height: 1.6;
-      }
-
-      .container { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
-
-      /* --- HERO --- */
-      .hero {
-        padding: 160px 0 60px;
-        border-bottom: 1px solid var(--color-border);
-      }
-      
-      .meta-badge {
-        font-size: 12px;
-        letter-spacing: 2px;
-        color: var(--color-muted);
-        text-transform: uppercase;
-        font-weight: 700;
-        display: block;
-        margin-bottom: 20px;
-      }
-
-      .hero h1 {
-        font-size: clamp(50px, 8vw, 90px);
-        font-weight: 800;
-        letter-spacing: -4px;
-        line-height: 0.9;
-        margin: 0 0 20px;
-        text-transform: uppercase;
-      }
-
-      .hero p { color: var(--color-muted); font-size: 18px; max-width: 600px; }
-
-      .toc { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
-      .toc-link {
-        color: var(--color-text);
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        transition: opacity 0.3s;
-      }
-      .toc-link:hover { opacity: 0.5; }
-
-      /* --- CONTENT --- */
-      .legal-card {
-        padding: 80px 0;
-        border-bottom: 1px solid var(--color-border);
-        scroll-margin-top: 100px;
-      }
-
-      .section-title {
-        font-size: 42px;
-        font-weight: 800;
-        letter-spacing: -1px;
-        margin: 0 0 40px;
-        text-transform: uppercase;
-      }
-
-      h3 { 
-        font-size: 18px; 
-        font-weight: 700;
-        color: #FFF; 
-        margin: 40px 0 20px; 
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
-
-      p, li { 
-        font-size: 17px; 
-        color: var(--color-muted); 
-        margin-bottom: 20px;
-      }
-
-      ul { margin: 0 0 30px; padding-left: 20px; }
-      li { margin-bottom: 12px; }
-      
-      a { color: #FFF; text-decoration: underline; }
-
-      /* Accent Box */
-      .box {
-        padding: 40px;
-        background: #0A0A0A;
-        border: 1px solid var(--color-border);
-        margin: 40px 0;
-        border-left: 4px solid #FFF;
-      }
-      .box h4 { margin: 0 0 16px 0; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: #FFF; }
-      .box p { margin: 0; font-size: 16px; color: #EEE; }
-
-      @media(max-width: 768px) {
-        .container { padding: 0 20px; }
-        .hero { padding: 120px 0 40px; }
-        .section-title { font-size: 32px; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <Header />
-
-    <main class="container">
-      <section class="hero">
-        <span class="meta-badge">LAST UPDATED: {LAST_UPDATED}</span>
-        <h1>LEGAL &<br/>TRANSPARENCY</h1>
-        <p>Our commitment to a private, ad-free experience. Understand how Word Chain X works.</p>
-        
-        <nav class="toc">
-          <a class="toc-link" href="#privacy">Zero Data Policy</a>
-          <a class="toc-link" href="#purchases">In-App Purchases</a>
-          <a class="toc-link" href="#ads">Ad-Free Guarantee</a>
-          <a class="toc-link" href="#terms">Terms of Service</a>
-        </nav>
-      </section>
-
-      <div class="legal-content">
-        <article id="privacy" class="legal-card">
-          <h2 class="section-title">Data Privacy: Zero Collection</h2>
-          
-          <div class="box">
-            <h4>WE DO NOT COLLECT YOUR DATA</h4>
-            <p>Word Chain X operates under a strict "Zero Data Collection" policy. We do not have servers, tracking scripts, or analytics tools to monitor your activity.</p>
-          </div>
-
-          <h3>1. Local Storage Only</h3>
-          <p>All your game progress, including your level, high score, streak, and remaining Hearts/Hints, is stored locally on your device. <strong>Ashak Studios has no access to this data.</strong> It is physically impossible for us to sell, share, or view your personal information because we simply do not possess it.</p>
-
-          <h3>2. No Account Required</h3>
-          <p>You do not need to create an account, sign in with email, or link social media profiles to play Word Chain X. The app functions entirely offline (except for processing Apple purchases), ensuring your digital footprint remains private.</p>
-        </article>
-
-        <article id="purchases" class="legal-card">
-          <h2 class="section-title">In-App Purchases & Currency</h2>
-          <p>Word Chain X offers optional digital items to enhance gameplay. These transactions are processed securely by Apple via StoreKit.</p>
-
-          <h3>1. Consumables (Hints & Hearts)</h3>
-          <p>You can purchase packs of <strong>Hints</strong> (to reveal letters) and <strong>Hearts</strong> (to continue playing after errors). Please note that these are "Consumable" items:</p>
-          <ul>
-            <li>They are added to your local inventory immediately upon purchase.</li>
-            <li><strong>Important:</strong> Because we do not store your data on a cloud server, if you uninstall the app or clear your device data, your unused Hints and Hearts may be lost permanently.</li>
-          </ul>
-
-          <h3>2. Pro Subscription</h3>
-          <p>The "Word Chain X Pro" subscription provides benefits such as infinite Hearts. This subscription is tied to your Apple ID and can be restored on other devices using the same Apple ID via the "Restore Purchases" button in the settings.</p>
-        </article>
-
-        <article id="ads" class="legal-card">
-          <h2 class="section-title">Ad-Free Experience</h2>
-          
-          <div class="box">
-            <h4>NO INTERRUPTION POLICY</h4>
-            <p>We believe in an uninterrupted gaming flow. Word Chain X contains <strong>zero advertisements</strong>.</p>
-          </div>
-
-          <p>You will never be forced to watch a video to continue a level, nor will you see banners cluttering your screen. Our revenue model relies entirely on optional In-App Purchases from users who wish to support the game or need extra assistance.</p>
-        </article>
-
-        <article id="terms" class="legal-card">
-          <h2 class="section-title">Terms & Refunds</h2>
-          
-          <h3>1. Refund Policy</h3>
-          <p>All financial transactions are handled directly by Apple. We (the developers) do not have the ability to process payments or issue refunds directly. If you purchased an item by mistake, please contact <a href="https://reportaproblem.apple.com" target="_blank">Apple Support</a> for assistance.</p>
-
-          <h3>2. Liability</h3>
-          <p>Word Chain X is provided "as is". While we strive for a bug-free experience, Ashak Studios is not liable for any loss of game progress resulting from device failure, app uninstallation, or operating system updates.</p>
-
-          <h3>3. Contact Us</h3>
-          <p>For support regarding gameplay or bug reports: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
-        </article>
+      <div class="box">
+        <h4>WE DO NOT COLLECT YOUR DATA</h4>
+        <p>Word Chain X operates under a strict "Zero Data Collection" policy. We do not have servers, tracking scripts, or analytics tools to monitor your activity.</p>
       </div>
-    </main>
 
-    <Footer />
-  </body>
-</html>
+      <h3>1. Local Storage Only</h3>
+      <p>All your game progress, including your level, high score, streak, and remaining Hearts/Hints, is stored locally on your device. <strong>Ashak Studios has no access to this data.</strong> It is physically impossible for us to sell, share, or view your personal information because we simply do not possess it.</p>
+
+      <h3>2. No Account Required</h3>
+      <p>You do not need to create an account, sign in with email, or link social media profiles to play Word Chain X. The app functions entirely offline (except for processing Apple purchases), ensuring your digital footprint remains private.</p>
+    </article>
+
+    <article id="purchases" class="legal-card">
+      <h2 class="section-title">In-App Purchases & Currency</h2>
+      <p>Word Chain X offers optional digital items to enhance gameplay. These transactions are processed securely by Apple via StoreKit.</p>
+
+      <h3>1. Consumables (Hints & Hearts)</h3>
+      <p>You can purchase packs of <strong>Hints</strong> (to reveal letters) and <strong>Hearts</strong> (to continue playing after errors). Please note that these are "Consumable" items:</p>
+      <ul>
+        <li>They are added to your local inventory immediately upon purchase.</li>
+        <li><strong>Important:</strong> Because we do not store your data on a cloud server, if you uninstall the app or clear your device data, your unused Hints and Hearts may be lost permanently.</li>
+      </ul>
+
+      <h3>2. Pro Subscription</h3>
+      <p>The "Word Chain X Pro" subscription provides benefits such as infinite Hearts. This subscription is tied to your Apple ID and can be restored on other devices using the same Apple ID via the "Restore Purchases" button in the settings.</p>
+    </article>
+
+    <article id="ads" class="legal-card">
+      <h2 class="section-title">Ad-Free Experience</h2>
+
+      <div class="box">
+        <h4>NO INTERRUPTION POLICY</h4>
+        <p>We believe in an uninterrupted gaming flow. Word Chain X contains <strong>zero advertisements</strong>.</p>
+      </div>
+
+      <p>You will never be forced to watch a video to continue a level, nor will you see banners cluttering your screen. Our revenue model relies entirely on optional In-App Purchases from users who wish to support the game or need extra assistance.</p>
+    </article>
+
+    <article id="terms" class="legal-card">
+      <h2 class="section-title">Terms & Refunds</h2>
+
+      <h3>1. Refund Policy</h3>
+      <p>All financial transactions are handled directly by Apple. We (the developers) do not have the ability to process payments or issue refunds directly. If you purchased an item by mistake, please contact <a href="https://reportaproblem.apple.com" target="_blank">Apple Support</a> for assistance.</p>
+
+      <h3>2. Liability</h3>
+      <p>Word Chain X is provided "as is". While we strive for a bug-free experience, Ashak Studios is not liable for any loss of game progress resulting from device failure, app uninstallation, or operating system updates.</p>
+
+      <h3>3. Contact Us</h3>
+      <p>For support regarding gameplay or bug reports: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
+    </article>
+</LegalLayout>

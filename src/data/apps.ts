@@ -1,0 +1,485 @@
+/**
+ * Single source of truth for every Ashak Studios app.
+ * Homepage, footer and every product page read from here —
+ * add a new app once and it appears everywhere.
+ *
+ * Store links: paste the real URL when it's live.
+ * `null` renders the badge as a non-clickable label (no dead "#" links).
+ */
+
+export type Category = "tools" | "games" | "trivia" | "social" | "travel";
+
+export interface Feature {
+  img: string;
+  title: string;
+  text: string;
+  tag: string;
+}
+
+export interface App {
+  slug: string;
+  name: string;
+  /** Short label shown on cards */
+  tag: string;
+  category: Category;
+  /** One-liner for cards */
+  desc: string;
+  /** Icon used on cards & product hero (png first, jpg fallback) */
+  icon: string;
+  /** Extra icon path tried if the png/jpg pair is missing */
+  iconAlt?: string;
+  /** Product page hero */
+  headline: string;
+  kicker?: string;
+  eyebrow?: string;
+  stores: { appStore?: string | null; googlePlay?: string | null };
+  trailerId?: string;
+  features: Feature[];
+  isNew?: boolean;
+}
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  tools: "Tools",
+  travel: "Travel",
+  games: "Games",
+  social: "Social",
+  trivia: "Trivia",
+};
+
+export const apps: App[] = [
+  {
+    slug: "pinora",
+    name: "Pinora",
+    tag: "Travel",
+    category: "travel",
+    desc: "Pin the places you love and turn them into walking routes.",
+    icon: "/assets/pinora-icon.png",
+    headline: "Pin every place<br/>you love.",
+    kicker:
+      "Your personal map of every place that matters. Save your favorite spots, keep your memories, and turn them into walking routes.",
+    eyebrow: "New release · iOS",
+    stores: { appStore: null },
+    isNew: true,
+    features: [
+      {
+        img: "/assets/pinora-ss-1.jpg",
+        title: "All your favorite spots. One map.",
+        text: "Pin the restaurants, cafés, museums and views you love. Every pin is color-coded by category, so you can see at a glance where to eat, what to see and where to go next.",
+        tag: "Your personal map",
+      },
+      {
+        img: "/assets/pinora-ss-2.jpg",
+        title: "Keep every memory",
+        text: 'Open any place to see its address, phone number and website, then make it your own. Add your photos and write notes like "Book two weeks ahead" or "Try the cacio e pepe."',
+        tag: "Photos & notes",
+      },
+      {
+        img: "/assets/pinora-ss-3.jpg",
+        title: "Turn your pins into a walking route",
+        text: "Pick your stops and Pinora connects them into a walking tour through the city. Every leg of the route gets its own color, so the whole day is readable on a single map.",
+        tag: "Routes",
+      },
+      {
+        img: "/assets/pinora-ss-4.jpg",
+        title: "Every stop, perfectly planned",
+        text: "See each stop in order with walking distances and times between them. Follow the tour step by step and collect a stamp at every place you visit.",
+        tag: "Stop by stop",
+      },
+      {
+        img: "/assets/pinora-ss-5.jpg",
+        title: "See every stop from the street",
+        text: "Preview each stop with street-level Look Around imagery before you arrive, so you know exactly what you're looking for when you turn the corner.",
+        tag: "Look Around",
+      },
+      {
+        img: "/assets/pinora-ss-6.jpg",
+        title: "Fly over your route in 3D",
+        text: "Glide over your tour in a detailed 3D city view and get a feel for the neighborhood, one stop at a time.",
+        tag: "3D flyover",
+      },
+      {
+        img: "/assets/pinora-ss-7.jpg",
+        title: "Rate every visit. Track what you spend.",
+        text: "Log each visit with a date and a star rating, and record what you spent along with a price level. You'll always remember what a place was worth.",
+        tag: "Visits & expenses",
+      },
+      {
+        img: "/assets/pinora-ss-8.jpg",
+        title: "Organize your places your way",
+        text: "Sort everything into categories like Favorites, Food & Drink, Want to Go, Coffee, Museums & Art, Views, Been There and Nightlife, or create your own.",
+        tag: "Categories",
+      },
+    ],
+  },
+  {
+    slug: "pexa",
+    name: "Pexa AI",
+    tag: "AI Tool",
+    category: "tools",
+    desc: "Advanced generative AI for professional visuals.",
+    icon: "/assets/pexa-icon.png",
+    headline: "Visualize your<br/>imagination.",
+    kicker:
+      "The professional AI studio in your pocket. Create, edit, and inspire with uncompromised quality.",
+    eyebrow: "AI image studio · iOS",
+    stores: { appStore: null },
+    features: [
+      {
+        img: "/assets/pexa-ss-1.png",
+        title: "Dream it. Type it.",
+        text: "Transform your wildest ideas into reality with a single sentence. PEXA's advanced AI models understand nuance, lighting, and composition to deliver breathtaking results in seconds.",
+        tag: "Instant generation",
+      },
+      {
+        img: "/assets/pexa-ss-2.jpg",
+        title: "Master every style",
+        text: "From hyper-realistic portraits to voxel art, watercolor, or cyberpunk aesthetics. Access a professional library of art styles curated to make your visuals stand out.",
+        tag: "Extensive library",
+      },
+      {
+        img: "/assets/pexa-ss-3.jpg",
+        title: "Precision control",
+        text: "Don't just generate; create. Adjust aspect ratios, fine-tune lighting settings, and modify color palettes to match your exact vision. You have full control over the creative process.",
+        tag: "Advanced settings",
+      },
+      {
+        img: "/assets/pexa-ss-4.jpg",
+        title: "Crystal clear quality",
+        text: "Export high-resolution images suitable for professional use. PEXA ensures every pixel is crisp, making it the perfect tool for designers, marketers, and content creators.",
+        tag: "HD & 4K ready",
+      },
+      {
+        img: "/assets/pexa-ss-5.jpg",
+        title: "Your private gallery",
+        text: "Organize your creations securely. With iCloud integration, your generated artworks are synced across all your devices and stored privately in your own cloud.",
+        tag: "Sync & store",
+      },
+    ],
+  },
+  {
+    slug: "strux",
+    name: "Strux",
+    tag: "Builder",
+    category: "tools",
+    desc: "Transforming ideas into native iOS applications.",
+    icon: "/assets/strux-icon.png",
+    headline: "Turn words into<br/>native apps.",
+    kicker:
+      "The ultimate iOS app builder. Describe, visualize, and build professional apps with AI.",
+    eyebrow: "AI app builder · iOS",
+    stores: {
+      appStore: "https://apps.apple.com/us/app/strux-ios-app-builder/id6756887617",
+    },
+    features: [
+      {
+        img: "/assets/strux-ss-1.jpg",
+        title: "Turn words into apps",
+        text: "Describe your app idea in plain language, and watch the AI Designer build it instantly. No complex coding required to get the first version of your dream app.",
+        tag: "AI designer",
+      },
+      {
+        img: "/assets/strux-ss-2.jpg",
+        title: "Visualize your ideas",
+        text: "Don't just imagine it—see it. Strux renders your concepts into real screens immediately, helping you validate your UI/UX decisions before committing to development.",
+        tag: "Real-time visualization",
+      },
+      {
+        img: "/assets/strux-ss-3.jpg",
+        title: "Create unlimited apps",
+        text: "From map-based utilities to social platforms and games. Manage multiple projects simultaneously in a clean, organized workspace designed for productivity.",
+        tag: "Project management",
+      },
+      {
+        img: "/assets/strux-ss-4.jpg",
+        title: "Start fast with pro templates",
+        text: "Skip the blank canvas anxiety. Choose from a variety of professional templates like Social Media feeds or Professional Networks to jumpstart your development.",
+        tag: "Template library",
+      },
+      {
+        img: "/assets/strux-ss-5.jpg",
+        title: "Intuitive styling. Visual control.",
+        text: "Fine-tune every detail without touching code. Adjust typography, font weights, colors, and alignment using a powerful visual editor that gives you total control.",
+        tag: "Visual editor",
+      },
+      {
+        img: "/assets/strux-ss-6.jpg",
+        title: "60+ powerful UI components",
+        text: "Access a massive library of native iOS components. Drag and drop Maps, Video Players, Avatars, Web Views, and more to build feature-rich applications.",
+        tag: "Component library",
+      },
+    ],
+  },
+  {
+    slug: "maxontheisland",
+    name: "Max on the Island",
+    tag: "Game",
+    category: "games",
+    desc: "Logic-based puzzle adventure with environmental mechanics.",
+    icon: "/assets/maxontheisland-icon.png",
+    iconAlt: "/assets/maxontheislandlogo.png",
+    headline: "Max on the<br/>Island.",
+    kicker:
+      "Max is stranded. The island is full of mysteries, traps and puzzles. Help him escape.",
+    eyebrow: "Puzzle adventure · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    trailerId: "uFnMAWKRzus",
+    features: [
+      {
+        img: "/assets/screenshot-4.png",
+        title: "Play anywhere",
+        text: "Tablet, phone… playable on every device. Original visuals and a user-friendly design optimized for touch controls.",
+        tag: "Seamless cross-platform",
+      },
+      {
+        img: "/assets/screenshot-3.PNG",
+        title: "Escape the island",
+        text: "Max is stranded. The Island is full of mysteries, traps, and puzzles. Help him escape. Every level is a new adventure.",
+        tag: "Survival & logic",
+      },
+      {
+        img: "/assets/screenshot-2.PNG",
+        title: "Progress with hints",
+        text: "Stuck on a puzzle? Hints point you in the right direction. Timing, reflexes, and smart decisions matter.",
+        tag: "Master the mechanics",
+      },
+      {
+        img: "/assets/screenshot-1.PNG",
+        title: "Global experience",
+        text: "A fantastic experience in 82 languages. Play in your native language, no matter where you are.",
+        tag: "No language barriers",
+      },
+    ],
+  },
+  {
+    slug: "maxonthespace",
+    name: "Max on the Space",
+    tag: "Game",
+    category: "games",
+    desc: "Physics-based puzzles in zero gravity environments.",
+    icon: "/assets/maxonthespace-icon.png",
+    iconAlt: "/assets/max-on-the-space-icon.png",
+    headline: "Max on the<br/>Space.",
+    kicker:
+      "Max is adrift in the infinite void. Hop between planets, bend gravity and find the way home.",
+    eyebrow: "Physics puzzler · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    trailerId: "P5oZCecDsI0",
+    features: [
+      {
+        img: "/assets/space-screenshot-4.png",
+        title: "Play anywhere",
+        text: "Whether on tablet or phone, the universe fits in your pocket. Experience original visuals and a user-friendly design optimized for touch.",
+        tag: "Cross-platform mastery",
+      },
+      {
+        img: "/assets/space-screenshot-3.png",
+        title: "Explore the cosmos",
+        text: "Max is adrift in the infinite void. Hop between planets, encounter strange aliens, and dock with mysterious shuttles. Every level is a new frontier.",
+        tag: "A journey beyond stars",
+      },
+      {
+        img: "/assets/space-screenshot-2.png",
+        title: "Master gravity",
+        text: "Stuck in orbit? Use smart hints to find your path. Timing, gravity mechanics, and critical decisions are key to survival.",
+        tag: "Physics-based puzzles",
+      },
+      {
+        img: "/assets/space-screenshot-1.png",
+        title: "Global odyssey",
+        text: "Space speaks every language. Enjoy a fully localized experience in 15 languages. Play in your native tongue.",
+        tag: "No barriers",
+      },
+    ],
+  },
+  {
+    slug: "imposterx",
+    name: "ImposterX",
+    tag: "Social",
+    category: "social",
+    desc: "Multiplayer social deduction and strategy platform.",
+    icon: "/assets/imposterx-icon.png",
+    headline: "Trust<br/>no one.",
+    kicker:
+      "One secret Imposter. Everyone else is Crew. Give clues, read the room, and vote them out.",
+    eyebrow: "Party game · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    features: [
+      {
+        img: "/assets/imposterx-ss-1.jpg",
+        title: "Roles assigned",
+        text: "One secret Imposter. The rest are Crew. The Crew gets a secret word, but the Imposter sees nothing. Let the paranoia begin.",
+        tag: "Trust no one",
+      },
+      {
+        img: "/assets/imposterx-ss-2.jpg",
+        title: "Give clues",
+        text: "Go around the circle. Give a one-word clue related to the secret topic. Be vague enough to hide from the Imposter, but clear enough to prove you know the word.",
+        tag: "Don't reveal too much",
+      },
+      {
+        img: "/assets/imposterx-ss-3.jpg",
+        title: "Spot the fake",
+        text: "The Imposter must blend in giving a clue without knowing the topic. Watch for hesitation. Listen for clues that don't quite fit.",
+        tag: "Analyze behavior",
+      },
+      {
+        img: "/assets/imposterx-ss-4.jpg",
+        title: "The vote",
+        text: "Discuss, accuse, and vote. If the Crew finds the Imposter, they win. If they vote out an innocent, the Imposter wins.",
+        tag: "Elimination round",
+      },
+    ],
+  },
+  {
+    slug: "cityguessr",
+    name: "CityGuessr",
+    tag: "Trivia",
+    category: "trivia",
+    desc: "Interactive geographic exploration using global map data.",
+    icon: "/assets/cityguessr-icon.png",
+    headline: "Name the city<br/>by its streets.",
+    kicker:
+      "Walk the streets virtually, read the signs and drop your pin. How close can you get?",
+    eyebrow: "Geo trivia · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    features: [
+      {
+        img: "/assets/cityguessr-ss-1.jpg",
+        title: "Urban exploration",
+        text: "Walk the streets virtually. Look at architecture, signs, and landmarks. Can you identify the city just by its vibe?",
+        tag: "Street view",
+      },
+      {
+        img: "/assets/cityguessr-ss-2.jpg",
+        title: "Pinpoint precision",
+        text: "Don't just guess the country. Find the exact city. Drop your pin on the map and see how close you really are.",
+        tag: "Maps",
+      },
+      {
+        img: "/assets/cityguessr-ss-3.jpg",
+        title: "Unlock hints",
+        text: "Lost in a concrete jungle? Use hints like License Plates, Language, or famous Landmarks to get back on track.",
+        tag: "Logic",
+      },
+    ],
+  },
+  {
+    slug: "countryguessr",
+    name: "CountryGuessr",
+    tag: "Trivia",
+    category: "trivia",
+    desc: "Test global knowledge with flags, capitals and borders.",
+    icon: "/assets/countryguessr-icon.png",
+    headline: "Read the map.<br/>Name the nation.",
+    kicker:
+      "Real satellite imagery, real borders. Investigate the terrain like a detective and build your streak.",
+    eyebrow: "Cartography series · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    features: [
+      {
+        img: "/assets/countryguessr-ss-1.jpg",
+        title: "Real world maps",
+        text: "No cartoons. Explore the world through real satellite imagery and street maps. Pan, zoom, and investigate borders like a detective.",
+        tag: "Satellite imagery",
+      },
+      {
+        img: "/assets/countryguessr-ss-2.jpg",
+        title: "Identify the nation",
+        text: "Analyze the geography. Is it a coastline? A desert? A jungle? Use your knowledge to pick the correct country from the options.",
+        tag: "Geography quiz",
+      },
+      {
+        img: "/assets/countryguessr-ss-3.jpg",
+        title: "Tactical hints",
+        text: "Stuck on a tough border? Unlock hints like Region, Flag, or Capital City to narrow down the possibilities.",
+        tag: "Strategic intel",
+      },
+      {
+        img: "/assets/countryguessr-ss-4.jpg",
+        title: "Global leaderboard",
+        text: "Build your streak. Collect every country in your passport. Compete with players worldwide for the highest geo-IQ.",
+        tag: "Rank up",
+      },
+    ],
+  },
+  {
+    slug: "flagguessr",
+    name: "FlagGuessr",
+    tag: "Trivia",
+    category: "trivia",
+    desc: "Visual challenge combining flag ID with map outlines.",
+    icon: "/assets/flagguessr-icon.png",
+    headline: "Know the flag.<br/>Name the country.",
+    kicker:
+      "Flags, borders and a scrambled keyboard. Turn the whole world map green.",
+    eyebrow: "Flag quiz · iOS & Android",
+    stores: { appStore: null, googlePlay: null },
+    features: [
+      {
+        img: "/assets/flagguessr-ss-1.jpg",
+        title: "Flag & map combo",
+        text: "It's not just a flag quiz. See the country's border shape on a real map, watch the pin drop, and use the emoji flag to guess the nation.",
+        tag: "Dual visuals",
+      },
+      {
+        img: "/assets/flagguessr-ss-2.jpg",
+        title: "Unscramble the name",
+        text: "Test your spelling. You are given a scrambled keyboard of letters. Tap to place them in the correct order and reveal the country's name.",
+        tag: "Word puzzle",
+      },
+      {
+        img: "/assets/flagguessr-ss-3.jpg",
+        title: "Smart hints",
+        text: "Stuck on a tricky island nation? Use hints to reveal the correct letters in the box. Solve the puzzle without breaking your flow.",
+        tag: "Lifelines",
+      },
+      {
+        img: "/assets/flagguessr-ss-4.jpg",
+        title: "Master the globe",
+        text: "Track your progress as you turn the world map green. Compete on global leaderboards and complete your collection of known countries.",
+        tag: "Progression",
+      },
+    ],
+  },
+  {
+    slug: "wordchainx",
+    name: "Word Chain X",
+    tag: "Puzzle",
+    category: "games",
+    desc: "Cognitive flexibility through linguistic word chains.",
+    icon: "/assets/wordchainx-icon.png",
+    headline: "Connect the words.<br/>Break the chain.",
+    kicker:
+      "The next evolution of word puzzles. Challenge your vocabulary, hit multipliers, and climb the global ranks.",
+    eyebrow: "Word puzzle · iOS",
+    stores: { appStore: "https://apps.apple.com/us/app/word-chain-x" },
+    features: [
+      {
+        img: "/assets/wordchain-ss-1.png",
+        title: "Master the chain",
+        text: "It’s not just a crossword. Every word you solve unlocks the next step in the chain. Keep your logic sharp as you navigate through progressively challenging levels.",
+        tag: "Core gameplay",
+      },
+      {
+        img: "/assets/wordchain-ss-2.png",
+        title: "Hit the multipliers",
+        text: "Discover hidden multiplier tiles behind the letters. Trigger x2, x5, or even x10 bonuses to skyrocket your score and dominate the daily rankings.",
+        tag: "High stakes scoring",
+      },
+      {
+        img: "/assets/wordchain-ss-3.png",
+        title: "Keep the flame alive",
+        text: "Consistency is key. Build your winning streak to ignite the flame. The longer you play without errors, the more rewards and prestige you earn.",
+        tag: "Streak system",
+      },
+    ],
+  },
+];
+
+export const getApp = (slug: string): App => {
+  const app = apps.find((a) => a.slug === slug);
+  if (!app) throw new Error(`Unknown app: ${slug}`);
+  return app;
+};
+
+export const featuredApp = apps.find((a) => a.isNew) ?? apps[0];

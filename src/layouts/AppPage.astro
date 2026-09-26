@@ -1,0 +1,259 @@
+---
+import Layout from "./Layout.astro";
+import AppIcon from "../components/ui/AppIcon.astro";
+import AppCard from "../components/ui/AppCard.astro";
+import StoreBadges from "../components/ui/StoreBadges.astro";
+import { apps, getApp } from "../data/apps";
+
+interface Props {
+  slug: string;
+}
+
+const app = getApp(Astro.props.slug);
+const total = String(app.features.length).padStart(2, "0");
+const heroShots = app.features.slice(0, 2);
+const showIndex = app.features.length >= 5;
+const idFor = (i: number) => `feature-${i + 1}`;
+
+// Suggest three other apps — same category first, the new release always in the mix
+const others = apps.filter((a) => a.slug !== app.slug);
+const more = [
+  ...others.filter((a) => a.isNew),
+  ...others.filter((a) => !a.isNew && a.category === app.category),
+  ...others.filter((a) => !a.isNew && a.category !== app.category),
+].slice(0, 3);
+
+const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
+---
+
+<Layout title={app.name} description={`${app.name}: ${app.kicker ?? app.desc}`} image={app.icon}>
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <div class="hero__copy">
+      <a href="/#apps" class="back label">← All apps</a>
+
+      <div class="hero__id" data-reveal>
+        <AppIcon src={app.icon} alt={app.iconAlt} name={app.name} size={84} />
+        <div class="hero__id-text">
+          <div class="hero__name-row">
+            <span class="hero__name">{app.name}</span>
+            {app.isNew && <span class="badge-new">New</span>}
+          </div>
+          {app.eyebrow && <span class="label">{app.eyebrow}</span>}
+        </div>
+      </div>
+
+      <h1 class="h1" data-reveal style="--delay:.06s" set:html={app.headline} aria-label={plainHeadline} />
+
+      {app.kicker && <p class="lede" data-reveal style="--delay:.12s">{app.kicker}</p>}
+
+      <div class="hero__actions" data-reveal style="--delay:.18s">
+        <StoreBadges appStore={app.stores.appStore} googlePlay={app.stores.googlePlay} size="lg" />
+        <a href={`/${app.slug}/legal`} class="link-arrow hero__legal">Privacy & Terms</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-reveal style="--delay:.1s">
+      {heroShots.map((s, i) => (
+        <div class={`phone hero__phone hero__phone--${i}`}>
+          <img src={s.img} alt={i === 0 ? `${app.name} — ${s.title}` : ""} loading="eager" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {showIndex && (
+    <nav class="wrap toc rule-t rule-b" aria-label={`${app.name} features`}>
+      <span class="label">Inside</span>
+      <div class="toc__list">
+        {app.features.map((s, i) => <a href={`#${idFor(i)}`} class="toc__item">{s.tag}</a>)}
+      </div>
+    </nav>
+  )}
+
+  <!-- ============ TRAILER ============ -->
+  {app.trailerId && (
+    <section class="wrap trailer" aria-label="Trailer">
+      <div class="trailer__frame" data-reveal>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${app.trailerId}?rel=0&modestbranding=1`}
+          title={`${app.name} — trailer`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  )}
+
+  <!-- ============ FEATURES ============ -->
+  <section class="wrap features" aria-label="Features">
+    {app.features.map((s, i) => (
+      <article id={idFor(i)} class={`row ${i % 2 ? "row--flip" : ""}`}>
+        <div class="row__copy" data-reveal>
+          <div class="row__meta">
+            <span class="label">{String(i + 1).padStart(2, "0")} / {total}</span>
+            <span class="label row__tag">{s.tag}</span>
+          </div>
+          <h2 class="h2">{s.title}</h2>
+          <p class="body-copy">{s.text}</p>
+        </div>
+        <div class="row__visual" data-reveal style="--delay:.08s">
+          <div class="phone">
+            <img src={s.img} alt={`${app.name} — ${s.title}`} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <slot />
+
+  <!-- ============ CTA ============ -->
+  <section class="wrap cta">
+    <div class="cta__box" data-reveal>
+      <AppIcon src={app.icon} alt={app.iconAlt} name={app.name} size={96} />
+      <p class="h1 cta__title">Get {app.name}.</p>
+      {app.kicker && <p class="body-copy cta__text">{app.desc}</p>}
+      <StoreBadges appStore={app.stores.appStore} googlePlay={app.stores.googlePlay} size="lg" />
+      <a href={`/${app.slug}/legal`} class="label cta__legal">Privacy Policy & Terms →</a>
+    </div>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section class="section wrap more rule-t" aria-labelledby="more-title">
+    <div class="section-head">
+      <h2 id="more-title" class="h3">More from Ashak Studios</h2>
+      <a href="/#apps" class="link-arrow">All apps <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="more__grid">
+      {more.map((a, i) => <AppCard app={a} delay={i * 0.06} />)}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: clamp(32px, 5vw, 72px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+  .back {
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: color 0.2s;
+  }
+  .back:hover { color: var(--fg); }
+
+  .hero__copy { display: flex; flex-direction: column; gap: 28px; }
+  .hero__id { display: flex; align-items: center; gap: 20px; }
+  .hero__id-text { display: grid; gap: 6px; }
+  .hero__name-row { display: flex; align-items: center; gap: 12px; }
+  .hero__name { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+  .hero__actions { display: flex; align-items: center; gap: 24px 28px; flex-wrap: wrap; margin-top: 8px; }
+  .hero__legal { font-size: 15px; color: var(--fg-2); }
+
+  .hero__visual {
+    position: relative;
+    height: clamp(520px, 52vw, 700px);
+  }
+  .hero__phone { position: absolute; width: min(62%, 320px); }
+  .hero__phone--0 { z-index: 2; right: 30%; top: 0; }
+  .hero__phone--1 { z-index: 1; right: 0; top: 12%; opacity: 0.55; transform: scale(0.9); transform-origin: top right; }
+
+  /* ---------- Feature index ---------- */
+  .toc {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 20px;
+  }
+  .toc__list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc__item {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--fg-2);
+    transition: all 0.2s var(--ease);
+  }
+  .toc__item:hover { color: var(--fg); border-color: var(--fg); }
+
+  /* ---------- Trailer ---------- */
+  .trailer { padding-bottom: clamp(56px, 7vw, 96px); }
+  .trailer__frame {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raise);
+  }
+  .trailer__frame iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ---------- Feature rows ---------- */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    padding-block: clamp(64px, 8vw, 120px);
+    border-top: 1px solid var(--line);
+  }
+  .row__copy { display: flex; flex-direction: column; gap: 24px; max-width: 540px; }
+  .row__meta { display: flex; gap: 16px; align-items: center; }
+  .row__tag { color: var(--fg); }
+  .row__tag::before { content: "— "; color: var(--fg-3); }
+  .row__visual { display: flex; justify-content: center; }
+  .row--flip .row__copy { order: 2; }
+  .row--flip .row__visual { order: 1; }
+
+  /* ---------- CTA ---------- */
+  .cta { padding-top: clamp(24px, 3vw, 40px); }
+  .cta__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    padding: clamp(48px, 8vw, 112px) 24px;
+    border-radius: 32px;
+    border: 1px solid var(--line-strong);
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%), var(--bg-raise);
+  }
+  .cta__text { text-align: center; }
+  .cta__legal { text-decoration: none; margin-top: 8px; transition: color 0.2s; }
+  .cta__legal:hover { color: var(--fg); }
+
+  .more__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  @media (max-width: 1080px) {
+    .more__grid { grid-template-columns: repeat(2, 1fr); }
+    .more__grid > :nth-child(3) { display: none; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero__visual { height: 520px; max-width: 460px; width: 100%; margin-inline: auto; }
+    .back { margin-bottom: 16px; }
+    .row { grid-template-columns: 1fr; gap: 40px; }
+    .row--flip .row__copy, .row--flip .row__visual { order: initial; }
+    .row .phone { max-width: 280px; }
+    .toc { flex-direction: column; gap: 12px; }
+    .toc__list { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
+    .toc__list::-webkit-scrollbar { display: none; }
+    .toc__item { flex: none; }
+  }
+  @media (max-width: 640px) {
+    .more__grid { grid-template-columns: 1fr; }
+    .more__grid > :nth-child(3) { display: flex; }
+    .hero__visual { height: 440px; }
+    .hero__phone { width: 60%; }
+  }
+</style>

@@ -1,274 +1,253 @@
 ---
-import Header from "../components/company/CompanyHeader.astro";
-import Footer from "../components/company/CompanyFooter.astro";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import { apps } from "../data/apps";
 
 const SUPPORT_EMAIL = "contact@ashak.co";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CONTACT | ASHAK STUDIOS</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+<Layout title="Contact" description="Get in touch with Ashak Studios — app support, partnerships and project inquiries.">
+  <PageHero label="Contact" title="Get in<br/>touch." />
 
-    <style>
-      :root {
-        --color-bg: #000000;
-        --color-text: #FFFFFF;
-        --color-muted: #888888;
-        --color-border: #333333;
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--color-bg);
-        color: var(--color-text);
-        font-family: 'Raleway', sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      .main-content {
-        padding: 160px 40px 100px;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .hero-title {
-        font-size: clamp(60px, 10vw, 120px);
-        font-weight: 800;
-        line-height: 0.9;
-        letter-spacing: -4px;
-        margin-bottom: 20px;
-        text-transform: uppercase;
-      }
-
-      .section-label {
-        font-size: 24px;
-        font-weight: 300;
-        color: var(--color-muted);
-        margin-bottom: 80px;
-        display: block;
-      }
-
-      .contact-layout {
-        display: grid;
-        grid-template-columns: 1fr 1.5fr;
-        gap: 80px;
-        border-top: 1px solid var(--color-border);
-        padding-top: 60px;
-      }
-
-      /* --- INFO SIDE --- */
-      .info-side {
-        display: flex;
-        flex-direction: column;
-        gap: 60px;
-      }
-
-      .info-block h3 {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        color: var(--color-muted);
-        text-transform: uppercase;
-        margin-bottom: 20px;
-      }
-
-      .info-link {
-        font-size: 24px;
-        font-weight: 400;
-        color: #FFF;
-        text-decoration: none;
-        display: block;
-        margin-bottom: 10px;
-        transition: opacity 0.3s;
-      }
-      .info-link:hover { opacity: 0.6; }
-
-      /* --- FORM SIDE --- */
-      .form-side {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .input-group {
-        margin-bottom: 40px;
-      }
-
-      label {
-        display: block;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: var(--color-muted);
-        text-transform: uppercase;
-        margin-bottom: 12px;
-      }
-
-      input, textarea {
-        width: 100%;
-        background: transparent;
-        border: none;
-        border-bottom: 1px solid var(--color-border);
-        padding: 12px 0;
-        color: #FFF;
-        font-family: 'Raleway', sans-serif;
-        font-size: 18px;
-        transition: border-color 0.3s;
-        border-radius: 0;
-      }
-
-      input:focus, textarea:focus {
-        outline: none;
-        border-bottom-color: #FFF;
-      }
-
-      textarea {
-        min-height: 120px;
-        resize: none;
-      }
-
-      .actions {
-        margin-top: 20px;
-        display: flex;
-        gap: 32px;
-        align-items: center;
-      }
-
-      .btn-text {
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: #FFF;
-        text-decoration: none;
-        border-bottom: 1px solid #FFF;
-        text-transform: uppercase;
-        cursor: pointer;
-        padding-bottom: 2px;
-        transition: opacity 0.3s;
-        background: transparent;
-        border-top: none; border-left: none; border-right: none;
-      }
-
-      .btn-text:hover { opacity: 0.5; }
-
-      /* --- TOAST --- */
-      .toast {
-        position: fixed;
-        bottom: 40px;
-        left: 40px;
-        background: #FFF;
-        color: #000;
-        padding: 12px 24px;
-        font-size: 12px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        transform: translateY(100px);
-        opacity: 0;
-        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-        z-index: 2000;
-      }
-      .toast.show { transform: translateY(0); opacity: 1; }
-
-      @media (max-width: 900px) {
-        .contact-layout { grid-template-columns: 1fr; gap: 60px; }
-        .main-content { padding: 120px 20px 60px; }
-        .hero-title { letter-spacing: -2px; }
-        .info-link { font-size: 20px; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <Header />
-
-    <main class="main-content">
-      <h1 class="hero-title">GET IN<br/>TOUCH.</h1>
-      <span class="section-label">Contact</span>
-
-      <div class="contact-layout">
-        
-        <aside class="info-side">
-          <div class="info-block">
-            <h3>Direct Contact</h3>
-            <a href={`mailto:${SUPPORT_EMAIL}`} class="info-link">{SUPPORT_EMAIL}</a>
-            <button id="btn-copy" class="btn-text" style="font-size: 11px;">Copy Email Address</button>
-          </div>
-
-          <div class="info-block">
-            <h3>Headquarters</h3>
-            <p class="info-link" style="cursor: default;">Istanbul, TR / Remote</p>
-          </div>
-        </aside>
-
-        <div class="form-side">
-          <form id="contact-form">
-            <div class="input-group">
-              <label for="name">Your Name</label>
-              <input id="name" type="text" required placeholder="Your Name" />
-            </div>
-
-            <div class="input-group">
-              <label for="email">Email Address</label>
-              <input id="email" type="email" required placeholder="yourname@example.com" />
-            </div>
-
-            <div class="input-group">
-              <label for="subject">Subject</label>
-              <input id="subject" type="text" placeholder="Inquiry" />
-            </div>
-
-            <div class="input-group">
-              <label for="message">Message</label>
-              <textarea id="message" required placeholder="How can we help you?"></textarea>
-            </div>
-
-            <div class="actions">
-              <button type="submit" class="btn-text">Send Message</button>
-            </div>
-          </form>
-        </div>
-
+  <section class="wrap contact rule-t">
+    <aside class="contact__info" data-reveal>
+      <div class="info">
+        <span class="label">Direct contact</span>
+        <a href={`mailto:${SUPPORT_EMAIL}`} class="info__mail">{SUPPORT_EMAIL}</a>
+        <button type="button" class="btn btn--sm btn--ghost" data-copy>
+          <span data-copy-text>Copy address</span>
+        </button>
       </div>
-    </main>
 
-    <Footer />
+      <div class="info">
+        <span class="label">Headquarters</span>
+        <p class="info__value">Istanbul, TR · Remote</p>
+      </div>
 
-    <div id="toast" class="toast">Action completed</div>
+      <div class="info">
+        <span class="label">App support</span>
+        <p class="info__hint">Pick the app under “Topic” so your message reaches the right place. Privacy questions? Each app’s policy is on its <a href="/legal#apps">legal page</a>.</p>
+      </div>
+    </aside>
 
-    <script is:inline define:vars={{ SUPPORT_EMAIL }}>
-      const form = document.getElementById('contact-form');
-      const copyBtn = document.getElementById('btn-copy');
-      const toast = document.getElementById('toast');
+    <form class="form" id="contact-form" novalidate data-reveal style="--delay:.06s">
+      <div class="form__row">
+        <div class="field">
+          <label for="name" class="label">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
+          <span class="field__error" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="email" class="label">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="jane@example.com" />
+          <span class="field__error" aria-live="polite"></span>
+        </div>
+      </div>
 
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3000);
-      }
+      <div class="field">
+        <label for="topic" class="label">Topic</label>
+        <div class="select">
+          <select id="topic" name="topic">
+            <option value="General inquiry">General inquiry</option>
+            <optgroup label="App support">
+              {apps.map((a) => <option value={`${a.name} support`}>{a.name}</option>)}
+            </optgroup>
+            <option value="Partnership">Partnership</option>
+            <option value="Mobile project inquiry">Build a project with us</option>
+            <option value="Careers">Careers</option>
+          </select>
+        </div>
+      </div>
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const subject = document.getElementById('subject').value || 'Inquiry';
-        const message = document.getElementById('message').value;
+      <div class="field">
+        <label for="message" class="label">Message</label>
+        <textarea id="message" name="message" rows="6" required placeholder="How can we help you?"></textarea>
+        <span class="field__error" aria-live="polite"></span>
+      </div>
 
-        const body = `NAME: ${name}\nEMAIL: ${email}\n\nMESSAGE:\n${message}`;
-        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        
-        showToast('OPENING EMAIL CLIENT');
-      });
+      <div class="form__foot">
+        <button type="submit" class="btn">Send message <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="form__note">Opens your email app with everything filled in.</p>
+      </div>
+    </form>
+  </section>
 
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(SUPPORT_EMAIL).then(() => {
-          showToast('EMAIL COPIED TO CLIPBOARD');
-        });
-      });
-    </script>
-  </body>
-</html>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</Layout>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: clamp(48px, 8vw, 120px);
+    padding-top: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(80px, 10vw, 140px);
+  }
+
+  .contact__info { display: flex; flex-direction: column; gap: 48px; }
+  .info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .info__mail {
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .info__mail:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .info__value { font-size: 20px; font-weight: 500; }
+  .info__hint { color: var(--fg-2); max-width: 32ch; }
+  .info__hint a { text-underline-offset: 3px; }
+
+  .form { display: flex; flex-direction: column; gap: 32px; }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .field { display: flex; flex-direction: column; gap: 10px; }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    padding: 10px 0 14px;
+    color: var(--fg);
+    font: inherit;
+    font-size: 19px;
+    transition: border-color 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
+  .field ::placeholder { color: rgba(255, 255, 255, 0.3); }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus { outline: none; border-bottom-color: var(--fg); }
+  .field select option, .field select optgroup { background: #111; color: #fff; }
+
+  .select { position: relative; }
+  .select::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--fg-2);
+    border-bottom: 1.5px solid var(--fg-2);
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+  }
+  .select select { padding-right: 28px; cursor: pointer; }
+
+  .field.is-invalid input,
+  .field.is-invalid textarea { border-bottom-color: #fff; border-bottom-style: dashed; }
+  .field__error { font-size: 13px; color: var(--fg); min-height: 0; }
+  .field__error:empty { display: none; }
+  .field__error::before { content: "↳ "; color: var(--fg-3); }
+
+  .form__foot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+  .form__note { color: var(--fg-3); font-size: 14px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 2000;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #fff;
+    color: #000;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .form__row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script is:inline define:vars={{ SUPPORT_EMAIL }}>
+  const form = document.getElementById("contact-form");
+  const toast = document.querySelector("[data-toast]");
+  const copyBtn = document.querySelector("[data-copy]");
+  const copyText = document.querySelector("[data-copy-text]");
+  let toastTimer;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  // Preselect the topic from ?topic=… (e.g. /contact?topic=Pinora)
+  const q = new URLSearchParams(location.search).get("topic");
+  if (q) {
+    const sel = document.getElementById("topic");
+    const opt = [...sel.options].find((o) => o.value.toLowerCase().startsWith(q.toLowerCase()));
+    if (opt) sel.value = opt.value;
+  }
+
+  const messages = {
+    name: "Please tell us your name.",
+    email: "Please enter a valid email address.",
+    message: "Please write a short message.",
+  };
+
+  function validate(el) {
+    const field = el.closest(".field");
+    const err = field.querySelector(".field__error");
+    const ok = el.checkValidity() && el.value.trim() !== "";
+    field.classList.toggle("is-invalid", !ok);
+    el.setAttribute("aria-invalid", String(!ok));
+    if (err) err.textContent = ok ? "" : messages[el.name];
+    return ok;
+  }
+
+  const required = [...form.querySelectorAll("[required]")];
+  required.forEach((el) =>
+    el.addEventListener("blur", () => { if (el.value) validate(el); })
+  );
+  required.forEach((el) =>
+    el.addEventListener("input", () => { if (el.closest(".field").classList.contains("is-invalid")) validate(el); })
+  );
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const invalid = required.filter((el) => !validate(el));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    const data = new FormData(form);
+    const subject = data.get("topic") || "Inquiry";
+    const body = `NAME: ${data.get("name")}\nEMAIL: ${data.get("email")}\n\nMESSAGE:\n${data.get("message")}`;
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    showToast("Opening your email app…");
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = SUPPORT_EMAIL;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    copyText.textContent = "Copied ✓";
+    showToast("Email address copied");
+    setTimeout(() => (copyText.textContent = "Copy address"), 2000);
+  });
+</script>

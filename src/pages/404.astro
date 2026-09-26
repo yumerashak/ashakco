@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { featuredApp } from "../data/apps";
+---
+
+<Layout title="Page not found">
+  <section class="wrap nf">
+    <span class="label">Error 404</span>
+    <h1 class="display">Lost the<br/>route.</h1>
+    <p class="lede">This page doesn’t exist, or it moved. Let’s get you back on the map.</p>
+    <div class="nf__actions">
+      <a href="/" class="btn">Back home <span class="arrow" aria-hidden="true">→</span></a>
+      <a href={`/${featuredApp.slug}`} class="btn btn--ghost">Try {featuredApp.name}</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-block: clamp(64px, 12vw, 160px);
+  }
+  .nf__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

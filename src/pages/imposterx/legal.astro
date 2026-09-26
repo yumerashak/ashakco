@@ -1,213 +1,77 @@
 ---
-import Header from "../../components/company/CompanyHeader.astro";
-import Footer from "../../components/company/CompanyFooter.astro";
+import LegalLayout from "../../layouts/LegalLayout.astro";
 
 const EFFECTIVE_DATE = "October 29, 2025";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LEGAL PROTOCOLS | IMPOSTERX</title>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+<LegalLayout
+  slug="imposterx"
+  dateLabel="Effective"
+  date={EFFECTIVE_DATE}
+  title="Legal<br/>protocols"
+  toc={[{"href": "#privacy", "label": "Privacy Policy"}, {"href": "#terms", "label": "Terms of Service"}]}
+>
+    <article id="privacy" class="legal-card">
+      <h2 class="section-title">Privacy Policy</h2>
+      <span class="meta-info">Applies to: “ImposterX” for iOS and Android.</span>
 
-    <style>
-      :root {
-        --color-bg: #000000;
-        --color-text: #FFFFFF;
-        --color-muted: #888888;
-        --color-border: #222222;
-      }
+      <h3>1) Summary</h3>
+      <p>We designed ImposterX to operate without collecting or storing personal data. We do not run backend servers for user data, we do not create player accounts, and we do not retain identifiers on our systems. Gameplay preferences are stored locally on your device.</p>
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      <h3>2) Data We Do <em>Not</em> Collect</h3>
+      <ul>
+        <li>No names, email addresses, phone numbers, or passwords</li>
+        <li>No precise location data</li>
+        <li>No analytics or crash profiling SDKs</li>
+        <li>No retention of device identifiers by Ashak Studios</li>
+      </ul>
 
-      body {
-        margin: 0;
-        background-color: var(--color-bg);
-        color: var(--color-text);
-        font-family: 'Raleway', sans-serif;
-        -webkit-font-smoothing: antialiased;
-        line-height: 1.6;
-      }
+      <h3>3) Local-Only App Data</h3>
+      <p>ImposterX stores limited data locally on your device, such as language selection and UI preferences. If you uninstall the game, these local records are removed.</p>
 
-      .container { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+      <h3>4) Third-Party Services</h3>
+      <p>We use <strong>Google Ads (AdMob)</strong> to show interstitial ads and <strong>RevenueCat</strong> to manage purchases. These providers operate under their own terms and privacy policies. We do not combine their data with our own.</p>
 
-      /* --- HERO --- */
-      .hero {
-        padding: 160px 0 60px;
-        border-bottom: 1px solid var(--color-border);
-      }
-      
-      .date-badge {
-        font-size: 12px;
-        letter-spacing: 2px;
-        color: var(--color-muted);
-        text-transform: uppercase;
-        font-weight: 700;
-        display: block;
-        margin-bottom: 20px;
-      }
+      <h3>5) Advertising</h3>
+      <p>ImposterX shows <strong>interstitial advertisements only during the “word generation” action</strong>. No banner or rewarded ads are used. <strong>PRO Monthly</strong> disables these ads.</p>
 
-      .hero h1 {
-        font-size: clamp(50px, 8vw, 90px);
-        font-weight: 800;
-        letter-spacing: -4px;
-        line-height: 0.9;
-        margin: 0;
-        text-transform: uppercase;
-      }
+      <h3>6) Purchases & Subscriptions</h3>
+      <p>Purchases are processed by Apple App Store or Google Play. We receive only non-personal entitlement status to unlock features.</p>
 
-      .toc { display: flex; gap: 30px; margin-top: 40px; }
-      .toc-link {
-        color: var(--color-text);
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        transition: opacity 0.3s;
-      }
-      .toc-link:hover { opacity: 0.5; }
+      <h3>7) Children’s Privacy</h3>
+      <p>If you are under the age required by local law, please use the game with a parent or guardian.</p>
 
-      /* --- CONTENT --- */
-      .legal-content { padding: 40px 0 100px; }
+      <h3>8) Changes & Contact</h3>
+      <p>Updated policies will be posted here. Questions: <a href="mailto:contact@ashak.co">contact@ashak.co</a>.</p>
+    </article>
 
-      .legal-card {
-        padding: 80px 0;
-        border-bottom: 1px solid var(--color-border);
-        scroll-margin-top: 100px;
-      }
+    <article id="terms" class="legal-card">
+      <h2 class="section-title">Terms of Service</h2>
+      <span class="meta-info">Effective Date: {EFFECTIVE_DATE}</span>
 
-      .section-title {
-        font-size: 42px;
-        font-weight: 800;
-        letter-spacing: -1px;
-        margin: 0 0 40px;
-        text-transform: uppercase;
-      }
-      
-      .meta-info {
-        font-size: 14px; 
-        color: var(--color-muted);
-        display: block; 
-        margin-bottom: 40px;
-      }
+      <h3>1) About These Terms</h3>
+      <p>These Terms govern your use of ImposterX by Ashak Studios. By using the game, you agree to these Terms.</p>
 
-      h3 { 
-        font-size: 18px; 
-        font-weight: 700;
-        color: #FFF; 
-        margin: 40px 0 20px; 
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
+      <h3>2) License</h3>
+      <p>We grant you a personal, limited, non-exclusive license to use the game for entertainment. No reverse engineering or commercial exploitation allowed.</p>
 
-      p, li { 
-        font-size: 17px; 
-        color: var(--color-muted); 
-        margin-bottom: 20px;
-        font-weight: 400;
-      }
+      <h3>3) Advertising</h3>
+      <p>Interstitial ads appear during word generation. <strong>PRO Monthly</strong> removes these ads while active.</p>
 
-      ul { margin: 0 0 30px; padding-left: 20px; }
-      li { margin-bottom: 12px; }
-      
-      a { color: #FFF; text-decoration: underline; transition: opacity 0.3s; }
-      a:hover { opacity: 0.7; }
+      <h3>4) Purchases & Subscriptions</h3>
+      <ul>
+        <li><strong>Processing:</strong> Handled by Apple/Google.</li>
+        <li><strong>PRO Monthly:</strong> Auto-renewing subscription to remove ads.</li>
+        <li><strong>Refunds:</strong> Handled under platform policies.</li>
+      </ul>
 
-      @media(max-width: 768px) {
-        .container { padding: 0 20px; }
-        .hero { padding: 120px 0 40px; }
-        .section-title { font-size: 32px; }
-      }
-    </style>
-  </head>
-  <body>
+      <h3>5) Connectivity</h3>
+      <p>Internet access is required for ads and subscription checks. Offline mode may reflect stale status.</p>
 
-    <Header />
+      <h3>6) Liability</h3>
+      <p>The game is provided “as is.” We disclaim warranties of merchantability and fitness for a particular purpose.</p>
 
-    <main class="container">
-      
-      <section class="hero">
-        <span class="date-badge">EFFECTIVE: {EFFECTIVE_DATE}</span>
-        <h1>LEGAL<br/>PROTOCOLS</h1>
-        
-        <nav class="toc">
-          <a class="toc-link" href="#privacy">Privacy Policy</a>
-          <a class="toc-link" href="#terms">Terms of Service</a>
-        </nav>
-      </section>
-
-      <div class="legal-content">
-        <article id="privacy" class="legal-card">
-          <h2 class="section-title">Privacy Policy</h2>
-          <span class="meta-info">Applies to: “ImposterX” for iOS and Android.</span>
-
-          <h3>1) Summary</h3>
-          <p>We designed ImposterX to operate without collecting or storing personal data. We do not run backend servers for user data, we do not create player accounts, and we do not retain identifiers on our systems. Gameplay preferences are stored locally on your device.</p>
-
-          <h3>2) Data We Do <em>Not</em> Collect</h3>
-          <ul>
-            <li>No names, email addresses, phone numbers, or passwords</li>
-            <li>No precise location data</li>
-            <li>No analytics or crash profiling SDKs</li>
-            <li>No retention of device identifiers by Ashak Studios</li>
-          </ul>
-
-          <h3>3) Local-Only App Data</h3>
-          <p>ImposterX stores limited data locally on your device, such as language selection and UI preferences. If you uninstall the game, these local records are removed.</p>
-
-          <h3>4) Third-Party Services</h3>
-          <p>We use <strong>Google Ads (AdMob)</strong> to show interstitial ads and <strong>RevenueCat</strong> to manage purchases. These providers operate under their own terms and privacy policies. We do not combine their data with our own.</p>
-
-          <h3>5) Advertising</h3>
-          <p>ImposterX shows <strong>interstitial advertisements only during the “word generation” action</strong>. No banner or rewarded ads are used. <strong>PRO Monthly</strong> disables these ads.</p>
-
-          <h3>6) Purchases & Subscriptions</h3>
-          <p>Purchases are processed by Apple App Store or Google Play. We receive only non-personal entitlement status to unlock features.</p>
-
-          <h3>7) Children’s Privacy</h3>
-          <p>If you are under the age required by local law, please use the game with a parent or guardian.</p>
-
-          <h3>8) Changes & Contact</h3>
-          <p>Updated policies will be posted here. Questions: <a href="mailto:contact@ashak.co">contact@ashak.co</a>.</p>
-        </article>
-
-        <article id="terms" class="legal-card">
-          <h2 class="section-title">Terms of Service</h2>
-          <span class="meta-info">Effective Date: {EFFECTIVE_DATE}</span>
-
-          <h3>1) About These Terms</h3>
-          <p>These Terms govern your use of ImposterX by Ashak Studios. By using the game, you agree to these Terms.</p>
-
-          <h3>2) License</h3>
-          <p>We grant you a personal, limited, non-exclusive license to use the game for entertainment. No reverse engineering or commercial exploitation allowed.</p>
-
-          <h3>3) Advertising</h3>
-          <p>Interstitial ads appear during word generation. <strong>PRO Monthly</strong> removes these ads while active.</p>
-
-          <h3>4) Purchases & Subscriptions</h3>
-          <ul>
-            <li><strong>Processing:</strong> Handled by Apple/Google.</li>
-            <li><strong>PRO Monthly:</strong> Auto-renewing subscription to remove ads.</li>
-            <li><strong>Refunds:</strong> Handled under platform policies.</li>
-          </ul>
-
-          <h3>5) Connectivity</h3>
-          <p>Internet access is required for ads and subscription checks. Offline mode may reflect stale status.</p>
-
-          <h3>6) Liability</h3>
-          <p>The game is provided “as is.” We disclaim warranties of merchantability and fitness for a particular purpose.</p>
-
-          <h3>7) Contact</h3>
-          <p>Support: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
-        </article>
-      </div>
-
-    </main>
-
-    <Footer />
-  </body>
-</html>
+      <h3>7) Contact</h3>
+      <p>Support: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
+    </article>
+</LegalLayout>

@@ -1,107 +1,170 @@
 ---
+import { apps } from "../../data/apps";
 const year = new Date().getFullYear();
 ---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cta">
+      <p class="h2">Have an idea worth<br/>building well?</p>
+      <a href="/contact" class="btn">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="/" class="footer__logo" aria-label="Ashak Studios — home">
+          <img src="/favicon.png" alt="" width="28" height="28" />
+          <span>Ashak Studios</span>
+        </a>
+        <p class="footer__desc">
+          Independent software studio crafting quiet, precise apps for iOS and Android.
+        </p>
+        <a href="mailto:contact@ashak.co" class="footer__mail">contact@ashak.co</a>
+      </div>
+
+      <nav class="footer__col" aria-label="Apps">
+        <h2 class="label">Apps</h2>
+        <ul class="footer__apps">
+          {apps.map((a) => (
+            <li>
+              <a href={`/${a.slug}`}>
+                {a.name}
+                {a.isNew && <span class="footer__new">New</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Studio">
+        <h2 class="label">Studio</h2>
+        <ul>
+          <li><a href="/thestudio">About</a></li>
+          <li><a href="/mobile">Mobile development</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Legal">
+        <h2 class="label">Legal</h2>
+        <ul>
+          <li><a href="/legal#privacy">Privacy</a></li>
+          <li><a href="/legal#terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} Ashak Studios</span>
+      <span>Istanbul · Remote</span>
+      <a href="#main" class="footer__top">Back to top ↑</a>
+    </div>
+  </div>
+
+  <div class="footer__wordmark" aria-hidden="true">ASHAK</div>
+</footer>
+
 <style>
-  .footer-section {
-    background-color: #000;
-    border-top: 1px solid #222;
-    padding: 80px 40px 40px;
-    font-family: 'Raleway', sans-serif;
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(72px, 9vw, 128px);
+    overflow: hidden;
   }
 
-  .container {
-    max-width: 1400px;
-    margin: 0 auto;
+  .footer__cta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-bottom: clamp(56px, 7vw, 96px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer__grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.6fr 1fr 1fr 0.8fr;
+    gap: 48px 32px;
+    padding-block: 56px;
   }
 
-  .brand-title {
-    font-size: 20px;
-    font-weight: 800;
-    color: #FFF;
-    margin-bottom: 16px;
-  }
-
-  .footer-desc {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 300px;
-  }
-
-  h4 {
-    color: #FFF;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  li { margin-bottom: 12px; }
-
-  a {
-    color: #888;
+  .footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    font-size: 13px;
-    transition: color 0.3s;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .footer__logo img { width: 28px; height: 28px; object-fit: contain; }
+
+  .footer__desc { color: var(--fg-3); max-width: 300px; margin-top: 16px; font-size: 15px; }
+  .footer__mail {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.2s;
+  }
+  .footer__mail:hover { border-color: var(--fg); }
+
+  .footer__col h2 { margin-bottom: 20px; }
+  .footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer__apps { grid-template-columns: 1fr; }
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer__col a:hover { color: var(--fg); }
+  .footer__new {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
   }
 
-  a:hover { color: #FFF; }
-
-  .bottom-bar {
-    margin-top: 80px;
-    padding-top: 24px;
-    border-top: 1px solid #111;
+  .footer__bottom {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
-    color: #444;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--fg-3);
+  }
+  .footer__top { text-decoration: none; transition: color 0.2s; }
+  .footer__top:hover { color: var(--fg); }
+
+  .footer__wordmark {
+    font-size: 29vw;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.72;
+    text-align: center;
+    margin-bottom: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+    user-select: none;
+    pointer-events: none;
   }
 
-  @media (max-width: 768px) {
-    .container { grid-template-columns: 1fr; }
-    .bottom-bar { flex-direction: column; gap: 10px; }
+  @media (max-width: 900px) {
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
   }
 </style>
-
-<footer class="footer-section">
-  <div class="container">
-    <div>
-      <div class="brand-title">ASHAK STUDIOS.</div>
-      <p class="footer-desc">
-        Next generation mobile experiences designed with surgical precision and aesthetic excellence.
-      </p>
-    </div>
-
-    <div>
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="/thestudio">The Studio</a></li>
-        <li><a href="/careers">Careers</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="/legal">Privacy</a></li>
-        <li><a href="/legal">Terms</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="bottom-bar">
-    <span>&copy; {year} Ashak Studios Inc.</span>
-    <span>Istanbul / Remote</span>
-  </div>
-</footer>

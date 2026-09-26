@@ -1,0 +1,46 @@
+---
+interface Props {
+  appStore?: string | null;
+  googlePlay?: string | null;
+  size?: "md" | "lg";
+}
+const { appStore, googlePlay, size = "md" } = Astro.props;
+
+const stores = [
+  { key: "appStore", url: appStore, img: "/assets/appstore.png", label: "Download on the App Store" },
+  { key: "googlePlay", url: googlePlay, img: "/assets/googleplay.png", label: "Get it on Google Play" },
+].filter((s) => s.url !== undefined);
+---
+
+{stores.length > 0 && (
+  <div class={`stores stores--${size}`}>
+    {stores.map((s) =>
+      s.url ? (
+        <a href={s.url} class="store" target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+          <img src={s.img} alt="" />
+        </a>
+      ) : (
+        <span class="store store--static" aria-label={s.label} role="img">
+          <img src={s.img} alt="" />
+        </span>
+      )
+    )}
+  </div>
+)}
+
+<style>
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .store {
+    display: inline-flex;
+    border-radius: 10px;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .store img {
+    height: 44px;
+    width: auto;
+    filter: grayscale(1) invert(1);
+  }
+  .stores--lg .store img { height: 52px; }
+  a.store:hover { opacity: 0.75; transform: translateY(-1px); }
+  .store--static { cursor: default; }
+</style>

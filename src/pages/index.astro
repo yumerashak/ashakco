@@ -1,158 +1,356 @@
 ---
-import Header from "../components/company/CompanyHeader.astro";
-import Footer from "../components/company/CompanyFooter.astro";
+import Layout from "../layouts/Layout.astro";
+import AppCard from "../components/ui/AppCard.astro";
+import AppIcon from "../components/ui/AppIcon.astro";
+import StoreBadges from "../components/ui/StoreBadges.astro";
+import { apps, featuredApp as f, CATEGORY_LABELS, type Category } from "../data/apps";
 
-// Verileri doğrudan büyük harf ve standart 'I' ile güncelledik
-const apps = [
-  { name: "PEXA AI", desc: "Advanced generative AI for professional visuals.", link: "/pexa", tag: "AI TOOL" },
-  { name: "STRUX", desc: "Transforming ideas into native iOS applications.", link: "/strux", tag: "BUILDER" },
-  { name: "MAX ON THE ISLAND", desc: "Logic-based puzzle adventure with environmental mechanics.", link: "/maxontheisland", tag: "GAME" },
-  { name: "MAX ON THE SPACE", desc: "Physics-based puzzles in zero gravity environments.", link: "/maxonthespace", tag: "GAME" },
-  { name: "IMPOSTERX", desc: "Multiplayer social deduction and strategy platform.", link: "/imposterx", tag: "SOCIAL" },
-  { name: "CITYGUESSR", desc: "Interactive geographic exploration using global map data.", link: "/cityguessr", tag: "TRIVIA" },
-  { name: "COUNTRYGUESSR", desc: "Test global knowledge with flags, capitals and borders.", link: "/countryguessr", tag: "TRIVIA" },
-  { name: "FLAGGUESSR", desc: "Visual challenge combining flag ID with map outlines.", link: "/flagguessr", tag: "TRIVIA" },
-  { name: "WORD CHAIN X", desc: "Cognitive flexibility through linguistic word chains.", link: "/wordchainx", tag: "PUZZLE" },
-];
+const categories = (Object.keys(CATEGORY_LABELS) as Category[])
+  .map((c) => ({ key: c, label: CATEGORY_LABELS[c], count: apps.filter((a) => a.category === c).length }))
+  .filter((c) => c.count > 0);
+
+// Three screens for the hero fan: map, route, 3D
+const shots = [f.features[2], f.features[0], f.features[5]].filter(Boolean);
+const highlights = [f.features[0], f.features[2], f.features[4], f.features[5]].filter(Boolean);
 ---
 
-<html lang="en"> <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ashak Studios</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700;800&display=swap" rel="stylesheet">
+<Layout description="Ashak Studios is an independent software studio in Istanbul. Meet Pinora, our newest app: pin the places you love and turn them into walking routes.">
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <div class="hero__meta label" data-reveal>
+      <span>Independent app studio</span>
+      <span>Istanbul · Est. 2024</span>
+    </div>
 
-    <style>
-      :root {
-        --color-bg: #000000;
-        --color-text: #FFFFFF;
-        --color-muted: #888888;
-      }
+    <h1 class="display hero__title" data-reveal style="--delay:.05s">
+      Ashak<br />Studios<span class="hero__dot">.</span>
+    </h1>
 
-      body {
-        margin: 0;
-        background-color: var(--color-bg);
-        color: var(--color-text);
-        font-family: 'Raleway', sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
+    <div class="hero__foot" data-reveal style="--delay:.12s">
+      <p class="lede">
+        We design and build quiet, precise software for iOS and Android. Tools, games — and now, a map for every place you love.
+      </p>
+      <div class="hero__actions">
+        <a href={`/${f.slug}`} class="btn">Meet {f.name} <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#apps" class="btn btn--ghost">All apps</a>
+      </div>
+    </div>
 
-      .main-content {
-        padding: 160px 40px 100px;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
+    <dl class="stats" data-reveal style="--delay:.18s">
+      <div><dt class="label">Apps</dt><dd>{apps.length}</dd></div>
+      <div><dt class="label">Founded</dt><dd>2024</dd></div>
+      <div><dt class="label">Platforms</dt><dd>iOS · Android</dd></div>
+      <div><dt class="label">Latest</dt><dd><a href={`/${f.slug}`}>{f.name} ↗</a></dd></div>
+    </dl>
+  </section>
 
-      .hero-title {
-        font-size: clamp(60px, 10vw, 120px);
-        font-weight: 800;
-        line-height: 0.9;
-        letter-spacing: -4px;
-        margin-bottom: 20px;
-      }
+  <!-- ============ FEATURED: NEW APP ============ -->
+  <section class="wrap feature-wrap" aria-labelledby="featured-title">
+    <article class="feature" data-reveal>
+      <svg class="feature__map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.09)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dots)" />
+        <path class="feature__route" d="M40 520 C 160 460, 150 340, 280 330 S 420 420, 520 300 S 640 120, 780 90" />
+        <g fill="#000" stroke="rgba(255,255,255,.55)" stroke-width="1.5">
+          <circle cx="40" cy="520" r="6" /><circle cx="280" cy="330" r="6" /><circle cx="520" cy="300" r="6" /><circle cx="780" cy="90" r="6" />
+        </g>
+      </svg>
 
-      .section-label {
-        font-size: 24px;
-        font-weight: 300;
-        color: var(--color-muted);
-        margin-bottom: 80px;
-        display: block;
-      }
+      <div class="feature__copy">
+        <div class="feature__kicker">
+          <span class="badge-new">New</span>
+          <span class="label">Just released · {f.tag}</span>
+        </div>
 
-      .apps-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-        gap: 60px 40px;
-      }
+        <div class="feature__app">
+          <AppIcon src={f.icon} name={f.name} size={72} />
+          <div>
+            <h2 id="featured-title" class="feature__name">{f.name}</h2>
+            <span class="label">{f.eyebrow}</span>
+          </div>
+        </div>
 
-      .app-item {
-        border-top: 1px solid #333;
-        padding-top: 30px;
-        text-decoration: none;
-        color: white;
-        transition: border-color 0.3s;
-        display: flex;
-        flex-direction: column;
-      }
+        <p class="h2 feature__headline" set:html={f.headline} />
+        <p class="body-copy">{f.kicker}</p>
 
-      .app-item:hover {
-        border-top-color: #FFF;
-      }
+        <ul class="feature__list">
+          {highlights.map((h) => <li><span class="label">{h.tag}</span><span>{h.title}</span></li>)}
+        </ul>
 
-      /* İKON STİLLERİ */
-      .app-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        margin-bottom: 24px;
-        object-fit: cover;
-        background-color: #111; 
-        border: 1px solid #222; 
-      }
+        <div class="feature__actions">
+          <a href={`/${f.slug}`} class="btn">Discover {f.name} <span class="arrow" aria-hidden="true">→</span></a>
+          <StoreBadges appStore={f.stores.appStore} googlePlay={f.stores.googlePlay} />
+        </div>
+      </div>
 
-      .app-tag {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: var(--color-muted);
-        margin-bottom: 12px;
-        display: block;
-      }
+      <a href={`/${f.slug}`} class="feature__visual" aria-label={`See ${f.name}`} tabindex="-1">
+        {shots.map((s, i) => (
+          <div class={`phone feature__phone feature__phone--${i}`}>
+            <img src={s.img} alt="" loading={i === 1 ? "eager" : "lazy"} />
+          </div>
+        ))}
+      </a>
+    </article>
+  </section>
 
-      .app-name {
-        font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 12px;
-        letter-spacing: -1px;
-      }
-
-      .app-description {
-        font-size: 16px;
-        color: var(--color-muted);
-        line-height: 1.5;
-        max-width: 340px;
-        margin: 0;
-      }
-
-      @media (max-width: 768px) {
-        .main-content { padding: 120px 20px 60px; }
-        .hero-title { letter-spacing: -2px; }
-        .apps-grid { grid-template-columns: 1fr; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <Header />
-
-    <main class="main-content">
-      <h1 class="hero-title">ASHAK<br/>STUDIOS</h1>
-      <span class="section-label">Apps</span>
-
-      <div class="apps-grid">
-        {apps.map(app => (
-          <a href={app.link} class="app-item">
-            {/* Buradaki onerror kodu hayat kurtarır: 
-              Önce .png dener, bulamazsa anında .jpg olarak değiştirir. 
-              Sonsuz döngüye girmemesi için de this.onerror=null yapar. 
-            */}
-            <img 
-              src={`/assets${app.link}-icon.png`} 
-              alt={`${app.name} icon`} 
-              class="app-icon"
-              onerror={`this.onerror=null; this.src='/assets${app.link}-icon.jpg';`}
-            />
-            <span class="app-tag">{app.tag}</span>
-            <div class="app-name">{app.name}</div>
-            <p class="app-description">{app.desc}</p>
-          </a>
+  <!-- ============ APPS INDEX ============ -->
+  <section id="apps" class="section wrap apps" aria-labelledby="apps-title">
+    <div class="section-head">
+      <h2 id="apps-title" class="h2">Apps <sup class="apps__count">{apps.length}</sup></h2>
+      <div class="filters" role="group" aria-label="Filter apps by category">
+        <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+        {categories.map((c) => (
+          <button type="button" class="chip" aria-pressed="false" data-filter={c.key}>
+            {c.label} <span class="chip__n">{c.count}</span>
+          </button>
         ))}
       </div>
-    </main>
+    </div>
 
-    <Footer />
+    <div class="grid" data-grid>
+      {apps.map((app, i) => <AppCard app={app} index={i} delay={(i % 4) * 0.05} />)}
+    </div>
+    <p class="sr-only" aria-live="polite" data-live></p>
+  </section>
 
-  </body>
-</html>
+  <!-- ============ STUDIO ============ -->
+  <section class="section wrap studio rule-t">
+    <div class="studio__grid">
+      <span class="label" data-reveal>The studio</span>
+      <div data-reveal>
+        <p class="h2 studio__statement">
+          Software should be <span class="muted">invisible,</span> yet indispensable. We cut the clutter and keep what matters.
+        </p>
+        <div class="studio__links">
+          <a href="/thestudio" class="link-arrow">About the studio <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/mobile" class="link-arrow">How we build <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/careers" class="link-arrow">Open roles <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(48px, 8vw, 112px); padding-bottom: clamp(48px, 6vw, 80px); }
+  .hero__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+  .hero__title { margin-left: -0.05em; }
+  .hero__dot { color: var(--fg-3); }
+
+  .hero__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px 48px;
+    flex-wrap: wrap;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: clamp(48px, 7vw, 96px) 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .stats > div { padding: 20px 20px 0 0; }
+  .stats > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stats dd {
+    margin: 8px 0 0;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .stats dd a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .stats dd a:hover { border-color: var(--fg); }
+
+  /* ---------- Featured ---------- */
+  .feature {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    border-radius: 32px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(180deg, #0c0c0c, #050505);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .feature__map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .feature__route {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 8;
+    animation: march 30s linear infinite;
+  }
+  @keyframes march { to { stroke-dashoffset: -600; } }
+
+  .feature__copy {
+    padding: clamp(28px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .feature__kicker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .feature__app { display: flex; align-items: center; gap: 16px; }
+  .feature__name { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .feature__headline { margin-top: 8px; }
+
+  .feature__list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .feature__list li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .feature__list li:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+
+  .feature__actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+
+  .feature__visual {
+    position: relative;
+    min-height: 560px;
+    display: block;
+  }
+  .feature__phone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(46%, 280px);
+    transition: transform 0.8s var(--ease);
+  }
+  .feature__phone--1 { z-index: 2; transform: translate(-50%, -50%); }
+  .feature__phone--0 { z-index: 1; transform: translate(-112%, -44%) rotate(-7deg) scale(0.86); opacity: 0.7; }
+  .feature__phone--2 { z-index: 1; transform: translate(12%, -44%) rotate(7deg) scale(0.86); opacity: 0.7; }
+  .feature:hover .feature__phone--0 { transform: translate(-120%, -46%) rotate(-9deg) scale(0.88); opacity: 0.9; }
+  .feature:hover .feature__phone--2 { transform: translate(20%, -46%) rotate(9deg) scale(0.88); opacity: 0.9; }
+  .feature:hover .feature__phone--1 { transform: translate(-50%, -52%); }
+
+  /* ---------- Apps index ---------- */
+  .apps__count {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--fg-3);
+    vertical-align: super;
+    margin-left: 4px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .chip {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--fg-2);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+  }
+  .chip:hover { color: var(--fg); border-color: var(--fg); }
+  .chip[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+  .chip__n { font-family: var(--font-mono); font-size: 11px; opacity: 0.6; margin-left: 2px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .grid :global(.card--wide) { grid-column: span 2; }
+  .grid:has(> [hidden]) :global(.card--wide) { grid-column: auto; }
+
+  /* ---------- Studio ---------- */
+  .studio__grid { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; }
+  .studio__statement { max-width: 20em; }
+  .studio__statement .muted { color: var(--fg-3); }
+  .studio__links { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid :global(.card--wide) { grid-column: 1 / -1; }
+    .feature { grid-template-columns: 1fr; }
+    .feature__visual { min-height: 480px; order: -1; margin-top: 24px; }
+    .feature__phone { width: min(38%, 240px); }
+  }
+  @media (max-width: 760px) {
+    .hero__meta span:last-child { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div + div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats > div:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: 20px; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .filters {
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: calc(100% + var(--gutter));
+      padding-right: var(--gutter);
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    .grid { grid-template-columns: 1fr; }
+    .grid :global(.card--wide) { grid-column: auto; }
+    .feature { border-radius: 24px; }
+    .feature__visual { min-height: 380px; }
+    .feature__phone { width: min(40%, 180px); }
+    .feature__route, .feature__map g { display: none; }
+    .feature__list { grid-template-columns: 1fr; }
+    .feature__list li:nth-child(even) { padding-left: 0; border-left: 0; }
+    .studio__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Category filter
+  const chips = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-grid] [data-category]");
+  const live = document.querySelector<HTMLElement>("[data-live]");
+
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      let n = 0;
+      cards.forEach((card) => {
+        const show = f === "all" || card.dataset.category === f;
+        card.hidden = !show;
+        if (show) { n++; card.classList.add("is-in"); }
+      });
+      if (live) live.textContent = `${n} app${n === 1 ? "" : "s"} shown`;
+    })
+  );
+
+  // Soft spotlight that follows the pointer on cards
+  cards.forEach((card) =>
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    })
+  );
+</script>
