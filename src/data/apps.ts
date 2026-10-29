@@ -7,7 +7,7 @@
  * `null` renders the badge as a non-clickable label (no dead "#" links).
  */
 
-export type Category = "tools" | "games" | "trivia" | "social" | "travel";
+export type Category = "tools" | "games" | "trivia" | "social" | "travel" | "music";
 
 export interface Feature {
   img: string;
@@ -44,9 +44,87 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   games: "Games",
   social: "Social",
   trivia: "Trivia",
+  music: "Music",
 };
 
 export const apps: App[] = [
+  {
+    slug: "solune",
+    name: "Solune",
+    tag: "Music",
+    category: "music",
+    desc: "Draw on a dreamy sky and hear every line play as music.",
+    icon: "/assets/solune-icon.png",
+    headline: "Draw anything.<br/>Hear it play.",
+    kicker:
+      "Every line you draw becomes a melody. 27 instruments, 100 skies and 14 scales, with no music skills needed and no wrong notes.",
+    eyebrow: "New release · iPhone & iPad",
+    // When it's live: "https://apps.apple.com/app/id6826841875"
+    stores: { appStore: null },
+    isNew: true,
+    features: [
+      {
+        img: "/assets/solune-ss-1.jpg",
+        title: "Draw anything. Hear it play.",
+        text: "Draw a heart, a flower, your name or a whole scene. A soft wave sweeps across the sky and plays your drawing as a melody. Higher lines play higher notes.",
+        tag: "Draw & play",
+      },
+      {
+        img: "/assets/solune-ss-2.jpg",
+        title: "Even a doodle sounds beautiful",
+        text: "No music lessons needed. Every note fits the scale, so there are no wrong notes. Scribble freely and Solune turns it into something worth listening to.",
+        tag: "No wrong notes",
+      },
+      {
+        img: "/assets/solune-ss-3.jpg",
+        title: "27 instruments. One color each.",
+        text: "Piano, saxophone, guitar, harp, kalimba, choir, cello, ney, music box, 808 and more. Pick a color, pick a sound, and one drawing becomes a whole band.",
+        tag: "Instruments",
+      },
+      {
+        img: "/assets/solune-ss-4.jpg",
+        title: "Pick your sky. There are 100.",
+        text: "Dusk, fog, sea, blossom, northern lights and painted clouds. Choose the sky you want to draw on, then change it whenever the mood shifts.",
+        tag: "100 skies",
+      },
+      {
+        img: "/assets/solune-ss-5.jpg",
+        title: "Send a song, not a text",
+        text: "Save any drawing to Photos as a video with its sound, ready for TikTok, Reels and Shorts, or send it straight to someone you love.",
+        tag: "Video sharing",
+      },
+      {
+        img: "/assets/solune-ss-6.jpg",
+        title: "Play what the world draws",
+        text: "Share your drawings with the Community, play what others made, like your favorites and remix them into something new.",
+        tag: "Community",
+      },
+      {
+        img: "/assets/solune-ss-7.jpg",
+        title: "14 scales, from Major to Hijaz",
+        text: "Major, minor, pentatonic, Dorian, Lydian and Blues, plus scales from around the world like Hijaz, Japanese In and Hirajoshi. The same line, a whole new mood.",
+        tag: "Scales",
+      },
+      {
+        img: "/assets/solune-ss-8.jpg",
+        title: "Build your own instrument",
+        text: "Start from any sound, give it a name, a color and one of 103 icons. It joins your instrument strip, right next to the others.",
+        tag: "Custom instruments",
+      },
+      {
+        img: "/assets/solune-ss-9.jpg",
+        title: "Shape every sound",
+        text: "Real knobs for the oscillators, filters, envelopes, reverb, echo and body of each instrument. Save the sounds you like and use them again.",
+        tag: "Sound design",
+      },
+      {
+        img: "/assets/solune-ss-10.jpg",
+        title: "Take it into GarageBand",
+        text: "Export your music as M4A or WAV audio, or as MIDI with one track per instrument, ready for GarageBand, Logic or any DAW.",
+        tag: "Audio & MIDI",
+      },
+    ],
+  },
   {
     slug: "pinora",
     name: "Pinora",
@@ -57,9 +135,8 @@ export const apps: App[] = [
     headline: "Pin every place<br/>you love.",
     kicker:
       "Your personal map of every place that matters. Save your favorite spots, keep your memories, and turn them into walking routes.",
-    eyebrow: "New release · iOS",
+    eyebrow: "Travel · iOS",
     stores: { appStore: null },
-    isNew: true,
     features: [
       {
         img: "/assets/pinora-ss-1.jpg",

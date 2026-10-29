@@ -1,0 +1,129 @@
+---
+import LegalLayout from "../../layouts/LegalLayout.astro";
+
+const LAST_UPDATED = "October 29, 2026";
+---
+
+<LegalLayout
+  slug="solune"
+  dateLabel="Last updated"
+  date={LAST_UPDATED}
+  title="Privacy<br/>&amp; legal"
+  intro="Your drawings are yours. Here is exactly what Solune stores, what it shares when you use the Community, and the rules that keep the Community kind."
+  toc={[{"href": "#privacy", "label": "Privacy Policy"}, {"href": "#terms", "label": "Terms of Service"}, {"href": "#community", "label": "Community Rules"}, {"href": "#contact", "label": "Contact"}]}
+>
+    <article id="privacy" class="legal-card">
+      <h2 class="section-title">Privacy Policy</h2>
+
+      <div class="box">
+        <h4>NO ADS. NO TRACKING. NO SELLING.</h4>
+        <p>Solune has no advertising, no analytics and no tracking. We never sell, rent or share your personal data. You can draw and play without an account. Only sharing to the Community needs a sign-in.</p>
+      </div>
+
+      <h3>1. Your Drawings</h3>
+      <p>The drawings you make (lines, colors, instruments, sounds and settings) are stored on your device. If iCloud Drive is turned on for Solune, they are also saved to your <strong>personal iCloud account</strong> so they come back on a new iPhone or iPad and after reinstalling the app. iCloud data is managed and protected by Apple. Ashak Studios does not have access to it.</p>
+
+      <h3>2. The Community</h3>
+      <p>The Community lets you browse, play, like and share drawings. It runs on Google Firebase (Authentication, Cloud Firestore, Cloud Messaging and App Check), which processes this data on our behalf under <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's Firebase privacy terms</a>.</p>
+      <ul>
+        <li><strong>Browsing:</strong> when you open the Community, you are signed in anonymously with a random identifier. Nothing that identifies you is collected.</li>
+        <li><strong>Sharing:</strong> to share a drawing you sign in once with <strong>Sign in with Apple</strong>. Solune does not ask Apple for your name or email address; Apple only gives us a private identifier.</li>
+        <li><strong>What others can see:</strong> a shared drawing is public in the Community, together with its title, the community name you chose and its number of likes.</li>
+        <li><strong>What we store:</strong> your private user identifier, your community name, the drawings you share and their titles, your likes, anonymous play counts for shared drawings, people you have blocked and reports you send.</li>
+        <li><strong>Security:</strong> App Check uses Apple's App Attest to confirm requests come from the real Solune app. This helps keep spam and abuse out.</li>
+      </ul>
+
+      <h3>3. Notifications</h3>
+      <p>If you allow notifications, Solune stores a push token for your device, together with the app's language and your time zone, so notes arrive in your language at a sensible hour. Solune sends a note when someone likes your drawing, at most one daily line about plays, and a rare reminder to draw. You can turn notifications off at any time in your Account or in your iPhone Settings. Turning them off deletes the token from our servers.</p>
+
+      <h3>4. Photos and Files</h3>
+      <p>When you save a video, Solune asks for permission to add it to your Photos. It can only add new items and never reads your photo library. Audio and MIDI files you export go only where you choose to save or send them.</p>
+
+      <h3>5. Purchases</h3>
+      <p>Purchases and subscriptions are processed entirely by Apple. We never receive your payment details. The app only receives confirmation from Apple that your Premium access is active.</p>
+
+      <h3>6. Children</h3>
+      <p>Solune is not directed at children under 13, and we do not knowingly collect personal information from children. If you believe a child has shared content in the Community, contact us and we will remove it.</p>
+
+      <h3>7. Deleting Your Data</h3>
+      <ul>
+        <li>Delete any drawing in the app at any time. Deleting the app removes the drawings stored on your device. Drawings in iCloud can be managed in <strong>Settings &gt; [Your Name] &gt; iCloud</strong>.</li>
+        <li>Delete a shared post from the Community at any time by holding it and choosing Delete.</li>
+        <li>Delete your Community account in the app under <strong>Account &gt; Delete account</strong>. You choose whether your shared posts are deleted too or stay in the Community. Your account, profile, likes and push token are removed. Your drawings on your device are never touched.</li>
+      </ul>
+
+      <h3>8. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a new "Last updated" date.</p>
+    </article>
+
+    <article id="terms" class="legal-card">
+      <h2 class="section-title">Terms of Service</h2>
+
+      <p>Your use of Solune is governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard Licensed Application End User License Agreement (EULA)</a>, together with the additional terms below and the <a href="#community">Community Rules</a>. By downloading or using Solune, you agree to these terms.</p>
+
+      <h3>1. Free & Premium</h3>
+      <p>Solune is free to download and use, with 10 instruments, 34 skies, most scales, up to 10 saved drawings, vertical videos and the whole Community. <strong>Solune Premium</strong> unlocks every instrument, scale and sky, unlimited drawings, your own instruments, full sound design, videos without the Solune mark in every format, and audio and MIDI export. The exact features included are always shown in the app before you buy.</p>
+
+      <h3>2. Subscriptions and Lifetime</h3>
+      <ul>
+        <li>Solune Premium is available as a <strong>monthly</strong> or <strong>yearly</strong> auto-renewable subscription, or as a one-time <strong>lifetime</strong> purchase. Prices are shown in the app in your local currency.</li>
+        <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
+        <li>A subscription renews automatically unless you cancel it at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours before the period ends.</li>
+        <li>You can manage or cancel your subscription at any time in <strong>iPhone Settings &gt; [Your Name] &gt; Subscriptions</strong>, or from Solune's Account screen. If you cancel, you keep Premium until the end of the period you already paid for.</li>
+      </ul>
+
+      <h3>3. Free Trial</h3>
+      <p>The yearly plan may include a free trial for eligible new subscribers. The trial length is shown before you start it. If you don't cancel at least 24 hours before the trial ends, the yearly subscription begins and is charged to your Apple Account. Any unused part of a free trial ends when you purchase a subscription.</p>
+
+      <h3>4. Restoring Purchases & Refunds</h3>
+      <ul>
+        <li>If you reinstall Solune or use a new device with the same Apple Account, tap <strong>Restore purchases</strong> to get your Premium access back.</li>
+        <li><strong>Refunds:</strong> All payments are handled by Apple. We do not have access to your billing information and cannot issue refunds. Please request refunds through <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Apple Support</a>.</li>
+      </ul>
+
+      <h3>5. Your Content</h3>
+      <p><strong>You own the drawings and music you create in Solune.</strong> You can use your exported videos, audio and MIDI files however you like. When you share a drawing to the Community, you give Ashak Studios a worldwide, non-exclusive, royalty-free license to store, display and play it in Solune, and you allow other users to play it, like it and remix it into new drawings in the app. You can delete a shared post at any time, which ends this license for new viewers.</p>
+
+      <h3>6. Acceptable Use</h3>
+      <p>Please don't misuse Solune, for example by trying to copy, reverse engineer or resell the app, by sending spam or automated traffic to the Community, or by using it for anything illegal or harmful.</p>
+
+      <h3>7. Limitation of Liability</h3>
+      <p>Solune is provided "as is" and "as available". To the maximum extent permitted by law, Ashak Studios is not liable for any loss of drawings or data, interruptions of the Community or iCloud, or any indirect or consequential damages arising from your use of the app. We recommend exporting anything important.</p>
+
+      <h3>8. Changes to These Terms</h3>
+      <p>We may update these terms from time to time. Changes will be posted on this page with a new "Last updated" date. Continuing to use Solune after changes means you accept the updated terms.</p>
+    </article>
+
+    <article id="community" class="legal-card">
+      <h2 class="section-title">Community Rules</h2>
+
+      <div class="box">
+        <h4>ZERO TOLERANCE</h4>
+        <p>There is no place in Solune for objectionable content or abusive users. Content that breaks these rules is removed, and accounts that post it are banned.</p>
+      </div>
+
+      <h3>1. Be Kind</h3>
+      <ul>
+        <li>No hateful, harassing, sexual, nude or violent drawings, titles or names.</li>
+        <li>No content that targets or threatens a person or a group.</li>
+        <li>No spam, advertising or repeated posts.</li>
+        <li>Only share drawings you made yourself, and don't put other people's personal information in titles or names.</li>
+      </ul>
+      <p>Everyone agrees to these rules before sharing their first drawing.</p>
+
+      <h3>2. Report and Block</h3>
+      <ul>
+        <li><strong>Report:</strong> hold any post in the Community, or tap ··· while it plays, and choose Report. Tell us what's wrong and we review it.</li>
+        <li><strong>Block:</strong> from the same menu, choose Block to hide everything that person posts. You can unblock people later from your Account.</li>
+      </ul>
+
+      <h3>3. What We Do</h3>
+      <p>We review reported posts within 24 hours. Posts that break these rules are removed, and the users who posted them are removed from the Community.</p>
+    </article>
+
+    <article id="contact" class="legal-card">
+      <h2 class="section-title">Contact</h2>
+      <p>For support, reports or privacy requests: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
+      <p>Or visit <a href="https://ashak.co/solune">ashak.co/solune</a>.</p>
+    </article>
+</LegalLayout>
