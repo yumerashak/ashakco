@@ -1,7 +1,7 @@
 ---
 import LegalLayout from "../../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "December 7, 2025";
+const LAST_UPDATED = "November 19, 2026";
 ---
 
 <LegalLayout
@@ -9,51 +9,70 @@ const LAST_UPDATED = "December 7, 2025";
   dateLabel="Last updated"
   date={LAST_UPDATED}
   title="Transparency<br/>&amp; legal"
-  intro="We believe in absolute transparency regarding our Hybrid Architecture and Usage Limits. No hidden clauses."
-  toc={[{"href": "#privacy", "label": "Privacy Policy"}, {"href": "#fair-use", "label": "Fair Usage"}, {"href": "#terms", "label": "Terms of Service"}]}
+  intro="How PEXA handles your data, what the plans include, and the rules that keep the service fast and safe for everyone. Plain language, no hidden clauses."
+  toc={[{"href": "#privacy", "label": "Privacy Policy"}, {"href": "#fair-use", "label": "Plans & Fair Usage"}, {"href": "#terms", "label": "Terms of Service"}]}
 >
     <article id="privacy" class="legal-card">
       <h2 class="section-title">Privacy Policy</h2>
 
       <div class="box">
-        <h4>THE HYBRID SECURE ARCHITECTURE</h4>
-        <p>PEXA uses a split-data approach to ensure maximum privacy. Your conversations stay with Apple, while your account limits are managed by our secure cloud.</p>
+        <h4>THE SHORT VERSION</h4>
+        <p>Your chats and photos live on your device. Our servers only keep what is needed to run your account: who you are, your credits and your subscription status. No ads, no tracking, no selling of data.</p>
       </div>
 
-      <h3>1. Chat History (Stored in iCloud)</h3>
-      <p>Your text prompts, chat history, and generated image references are stored in your personal <strong>iCloud Private Storage</strong>. This data is encrypted by Apple. We (Ashak Studios) strictly do not have access to read your conversations or see your generated images.</p>
+      <h3>1. Chats &amp; Images (Stored on Your Device)</h3>
+      <p>Your chat history, the photos you attach and your gallery are stored <strong>locally on your device</strong>. Ashak Studios does not keep a copy of your conversations on its servers. Generated images are delivered through our image provider's content network and cached on your device so your gallery loads quickly.</p>
 
-      <h3>2. Account Data (Stored in Secure Cloud)</h3>
-      <p>To manage your credits, subscription status, and usage limits, we use an industry-standard Secure Cloud Database. When you use "Sign in with Apple", <strong>we strictly do not store your email address</strong> or personal details. We only store:</p>
+      <h3>2. Account Data (Stored in Our Secure Cloud)</h3>
+      <p>PEXA uses <strong>Sign in with Apple</strong>. To run your account we store:</p>
       <ul>
-        <li>Your unique User ID provided by Apple (to identify your account).</li>
-        <li>Your Pexa credit balance and daily usage counters.</li>
+        <li>Your unique account ID and the email address Apple shares with us (this can be Apple's private relay address if you chose "Hide My Email").</li>
+        <li>Your credit balance and usage counters (daily, monthly and last generation time).</li>
+        <li>Your subscription status and Apple's transaction ID, used only to verify your subscription with Apple.</li>
       </ul>
 
-      <h3>3. Device Identification</h3>
-      <p>To prevent abuse of our free tier and protect the service integrity, we may store a securely <strong>hashed device identifier</strong>. This identifier is anonymized, not linked to your personal chat content, and is used solely to enforce usage policies.</p>
-
-      <h3>4. Right to Erasure (Delete Account)</h3>
-      <p>You have full control. If you choose <strong>"Delete Account"</strong> within the app:</p>
+      <h3>3. How Your Requests Are Processed</h3>
+      <p>To create and edit images, the content of a request is sent securely to trusted AI service providers:</p>
       <ul>
-        <li><strong>Cloud Account:</strong> Your user record and credit data are permanently wiped from our secure servers.</li>
-        <li><strong>iCloud:</strong> The app automatically instructs iCloud to wipe your chat history container associated with PEXA.</li>
+        <li><strong>Google Gemini API</strong> receives your message, recent chat context and any photo you attach, to understand what you want, translate it into an image prompt and apply safety rules.</li>
+        <li><strong>fal.ai</strong> receives the final image prompt and, when you edit a photo, the photo itself, to generate or edit the image.</li>
       </ul>
+      <p>These providers process the data only to return a result to you, under their own API terms. We do not use your content to train AI models.</p>
+
+      <h3>4. Device Permissions</h3>
+      <ul>
+        <li><strong>Photos:</strong> PEXA only sees the photos you pick, and only asks to add images when you save one to your library.</li>
+        <li><strong>Microphone &amp; Speech:</strong> Voice input uses Apple's speech recognition to turn your voice into text. Audio is not stored by PEXA.</li>
+      </ul>
+
+      <h3>5. No Ads, No Tracking</h3>
+      <p>PEXA contains no advertising and no third-party analytics or tracking SDKs, and it does not use device identifiers to follow you across apps or websites.</p>
+
+      <h3>6. Delete Your Account</h3>
+      <p>Go to <strong>Settings → Delete Account</strong> in the app. This permanently removes your account and usage data from our servers and clears your chats and attached photos from the device. Active subscriptions are managed by Apple and must be canceled separately in your Apple ID settings.</p>
+
+      <h3>7. Children</h3>
+      <p>PEXA is not directed at children under 13, and we do not knowingly collect data from them.</p>
     </article>
 
     <article id="fair-use" class="legal-card">
-      <h2 class="section-title">Fair Usage & Limits Policy</h2>
-      <p>PEXA relies on high-performance GPU computing power. To ensure the system remains fast and stable for all users, we enforce dynamic limits based on usage intensity.</p>
+      <h2 class="section-title">Plans &amp; Fair Usage</h2>
+      <p>Image generation runs on high-performance GPUs. These limits keep PEXA fast and stable for everyone. Chatting with PEXA never uses credits or counts toward any limit. Only image generation and editing do.</p>
 
-      <h3>Free Tier</h3>
-      <p>Free users operate on a <strong>Credit System</strong>. Once your initial credits are depleted, you may continue generating images by supporting the app (e.g., watching ads).</p>
-
-      <h3>Premium Smart Limits</h3>
-      <p>While Premium offers "Unlimited" access to the generation engine, "Unlimited" is defined by <strong>reasonable human use</strong>. To prevent bot abuse and server overheating, the following automated cool-down logic applies to high-frequency users:</p>
+      <h3>PEXA 2.0 (Free)</h3>
       <ul>
-        <li><strong>At 20 Rapid Generations:</strong> A short cool-down of <strong>10 minutes</strong> applies ("System Hot").</li>
-        <li><strong>At 40 Rapid Generations:</strong> A cool-down of <strong>20 minutes</strong> applies ("Cooling Down").</li>
-        <li><strong>At 60 Daily Generations:</strong> To ensure fair resource allocation, a <strong>12-hour reset period</strong> may apply if this limit is hit within a short timeframe.</li>
+        <li>New accounts receive <strong>5 free credits</strong>.</li>
+        <li>Each new image, edit or style change uses <strong>1 credit</strong>.</li>
+        <li>If a generation fails, the credit is automatically returned.</li>
+      </ul>
+
+      <h3>PEXA 3.0 (Subscription)</h3>
+      <p>PEXA 3.0 is available as a monthly or yearly subscription and uses our fastest, highest-quality models. It is <strong>not unlimited</strong>. The following fair-use limits apply:</p>
+      <ul>
+        <li><strong>Daily:</strong> up to <strong>50 images per day</strong>, resetting at midnight (Istanbul time).</li>
+        <li><strong>Monthly:</strong> up to <strong>600 images per calendar month</strong>.</li>
+        <li><strong>Cool-downs:</strong> after the 20th image of the day, a <strong>10-minute</strong> pause applies if images are created in rapid succession. After the 40th, a <strong>20-minute</strong> pause applies.</li>
+        <li>Failed generations do not count toward your limits.</li>
       </ul>
     </article>
 
@@ -61,23 +80,32 @@ const LAST_UPDATED = "December 7, 2025";
       <h2 class="section-title">Terms of Service</h2>
 
       <h3>1. Content Safety</h3>
-      <p>All text prompts are analyzed by our <strong>automated AI safety system</strong> before image generation. You agree not to attempt to generate content involving Child Sexual Abuse Material (CSAM), gore, extreme violence, or hate speech.</p>
+      <p>Every request passes through an <strong>automated safety system</strong>, and our image providers apply their own safety filters. Requests may be softened or blocked. You agree not to attempt to create sexual content, content involving minors, gore, extreme violence, hate speech, or content that impersonates or harms real people.</p>
 
-      <h3>2. Authentication</h3>
-      <p>PEXA uses <strong>Sign in with Apple</strong> for secure authentication. You are responsible for maintaining the security of your Apple ID. We are not liable for data loss resulting from a compromised Apple account.</p>
+      <h3>2. Your Photos</h3>
+      <p>Only upload photos you own or have the right to use. Do not edit photos of other people without their consent.</p>
 
       <h3>3. Ownership</h3>
-      <p><strong>You own the images you create.</strong> Ashak Studios claims no copyright over your creations. You are free to use them for personal or commercial purposes, subject to local laws regarding AI-generated content.</p>
+      <p><strong>You own the images you create.</strong> Ashak Studios claims no copyright over your creations. You may use them for personal or commercial purposes, subject to local laws on AI-generated content.</p>
 
-      <h3>4. Subscriptions & Refunds</h3>
-      <p>PEXA offers renewable subscriptions processed entirely by Apple (StoreKit 2).</p>
+      <h3>4. AI Output</h3>
+      <p>Results are created by AI and may be inaccurate or unexpected. Chat replies are not professional advice. Review images before using them publicly.</p>
+
+      <h3>5. Authentication</h3>
+      <p>PEXA uses <strong>Sign in with Apple</strong>. You are responsible for the security of your Apple ID.</p>
+
+      <h3>6. Subscriptions &amp; Refunds</h3>
+      <p>PEXA 3.0 is offered as auto-renewable monthly and yearly subscriptions, processed entirely by Apple. Prices are shown in the app in your local currency before you purchase.</p>
       <ul>
-        <li>Payment is charged to your Apple ID.</li>
-        <li>Subscriptions auto-renew unless canceled at least 24 hours before the end of the period in your iPhone Settings.</li>
-        <li><strong>Refunds:</strong> As developers, we do not have access to your billing information. All refund requests must be handled directly by Apple Support.</li>
+        <li>Payment is charged to your Apple ID at confirmation of purchase.</li>
+        <li>Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel any time in your Apple ID subscription settings.</li>
+        <li><strong>Refunds:</strong> We do not have access to your billing information. Refund requests are handled by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</li>
       </ul>
 
-      <h3>5. Contact</h3>
+      <h3>7. Changes</h3>
+      <p>We may update these terms or the usage limits as the service evolves. The date at the top of this page always shows the latest version.</p>
+
+      <h3>8. Contact</h3>
       <p>For support or inquiries: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
     </article>
 </LegalLayout>

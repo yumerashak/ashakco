@@ -1,5 +1,5 @@
 ---
-import { featuredApp } from "../../data/apps";
+import { featuredApp, announcement } from "../../data/apps";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 
@@ -10,18 +10,18 @@ const links = [
   { href: "/contact", label: "Contact", match: "/contact" },
 ];
 
-// Don't advertise the new app on its own pages
-const showAnnouncement = !path.startsWith(`/${featuredApp.slug}`);
+// Don't advertise an app on its own pages
+const showAnnouncement = !!announcement && !path.startsWith(`/${announcement.slug}`);
 ---
 
 {showAnnouncement && (
-  <a class="announce" href={`/${featuredApp.slug}`}>
+  <a class="announce" href={`/${announcement!.slug}`}>
     <span class="wrap announce__inner">
       <span class="badge-new">New</span>
       <span class="announce__text">
-        <strong>{featuredApp.name}</strong> is here<span class="announce__desc"> — {featuredApp.desc.charAt(0).toLowerCase() + featuredApp.desc.slice(1)}</span>
+        <strong>{announcement!.title}</strong> is here<span class="announce__desc"> — {announcement!.text}</span>
       </span>
-      <span class="announce__cta" aria-hidden="true">Discover <span class="arrow">→</span></span>
+      <span class="announce__cta" aria-hidden="true">{announcement!.cta} <span class="arrow">→</span></span>
     </span>
   </a>
 )}

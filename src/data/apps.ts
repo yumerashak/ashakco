@@ -190,46 +190,46 @@ export const apps: App[] = [
   },
   {
     slug: "pexa",
-    name: "Pexa AI",
-    tag: "AI Tool",
+    name: "PEXA",
+    tag: "AI Studio",
     category: "tools",
-    desc: "Advanced generative AI for professional visuals.",
+    desc: "Talk, create and edit images with AI.",
     icon: "/assets/pexa-icon.png",
-    headline: "Visualize your<br/>imagination.",
+    headline: "Imagine it.<br/>PEXA creates it.",
     kicker:
-      "The professional AI studio in your pocket. Create, edit, and inspire with uncompromised quality.",
-    eyebrow: "AI image studio · iOS",
-    stores: { appStore: null },
+      "An AI image studio you can talk to. Describe an idea, edit your own photos with a single sentence, or restyle anything in one tap.",
+    eyebrow: "PEXA 3.0 · iPhone & iPad",
+    stores: { appStore: "https://apps.apple.com/us/app/pexa-image-generator-ai/id6755895572" },
     features: [
       {
-        img: "/assets/pexa-ss-1.png",
+        img: "/assets/pexa-v3-ss-1.jpg",
         title: "Dream it. Type it.",
-        text: "Transform your wildest ideas into reality with a single sentence. PEXA's advanced AI models understand nuance, lighting, and composition to deliver breathtaking results in seconds.",
-        tag: "Instant generation",
+        text: "Describe what you see in your head, in any language. PEXA understands lighting, mood and composition, and turns a single sentence into a detailed, high-resolution image in seconds.",
+        tag: "Text to image",
       },
       {
-        img: "/assets/pexa-ss-2.jpg",
-        title: "Master every style",
-        text: "From hyper-realistic portraits to voxel art, watercolor, or cyberpunk aesthetics. Access a professional library of art styles curated to make your visuals stand out.",
-        tag: "Extensive library",
+        img: "/assets/pexa-v3-ss-2.jpg",
+        title: "Edit with a sentence",
+        text: "Long-press any image, or add a photo of your own, and just say what to change. Relight a portrait with neon, swap the background, change the season. Everything else stays the same.",
+        tag: "Photo editing",
       },
       {
-        img: "/assets/pexa-ss-3.jpg",
-        title: "Precision control",
-        text: "Don't just generate; create. Adjust aspect ratios, fine-tune lighting settings, and modify color palettes to match your exact vision. You have full control over the creative process.",
-        tag: "Advanced settings",
+        img: "/assets/pexa-v3-ss-3.jpg",
+        title: "New style, one tap away",
+        text: "Turn any image into a cherry-blossom dream, a vintage photograph, a black-and-white classic and more. Pick a style and PEXA redraws the same scene in seconds.",
+        tag: "Apply style",
       },
       {
-        img: "/assets/pexa-ss-4.jpg",
-        title: "Crystal clear quality",
-        text: "Export high-resolution images suitable for professional use. PEXA ensures every pixel is crisp, making it the perfect tool for designers, marketers, and content creators.",
-        tag: "HD & 4K ready",
+        img: "/assets/pexa-v3-ss-4.jpg",
+        title: "It talks back",
+        text: "Not sure what to make? Just ask. PEXA knows when you want to chat and when you want an image, so you can brainstorm ideas first and say \"draw it\" when you're ready.",
+        tag: "Chat & create",
       },
       {
-        img: "/assets/pexa-ss-5.jpg",
+        img: "/assets/pexa-v3-ss-5.jpg",
         title: "Your private gallery",
-        text: "Organize your creations securely. With iCloud integration, your generated artworks are synced across all your devices and stored privately in your own cloud.",
-        tag: "Sync & store",
+        text: "Every creation lands in one clean gallery on your device. Favorite the best ones, save them to Photos or share them anywhere in full quality.",
+        tag: "Gallery",
       },
     ],
   },
@@ -560,3 +560,11 @@ export const getApp = (slug: string): App => {
 };
 
 export const featuredApp = apps.find((a) => a.isNew) ?? apps[0];
+
+/** White bar above the header. Set to `null` to hide it. */
+export const announcement: { slug: string; title: string; text: string; cta: string } | null = {
+  slug: "pexa",
+  title: "PEXA 3.0",
+  text: "chat, edit your photos and restyle anything in one tap",
+  cta: "Discover",
+};
