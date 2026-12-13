@@ -271,6 +271,17 @@ h1, h2, h3, h4, p { margin: 0; }
   background: var(--bg-raise-2);
 }
 
+/* ---------- Poster: a finished image with its own background, no phone around it ---------- */
+
+.poster { width: 100%; max-width: 340px; }
+.poster img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1320 / 2868;
+  border-radius: 32px;
+  background: #fff;
+}
+
 /* ---------- Reveal on scroll (only when JS is on) ---------- */
 
 .js [data-reveal] {

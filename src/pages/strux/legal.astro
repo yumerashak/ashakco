@@ -1,83 +1,178 @@
 ---
 import LegalLayout from "../../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "January 5, 2026";
+const LAST_UPDATED = "December 13, 2026";
 ---
 
 <LegalLayout
   slug="strux"
   dateLabel="Last updated"
   date={LAST_UPDATED}
-  title="Legal &<br/>transparency"
-  intro="Our commitment to secure, local-first development. Understand your rights and responsibilities."
-  toc={[{"href": "#privacy", "label": "Data & Privacy"}, {"href": "#fair-use", "label": "Usage Limits"}, {"href": "#liability", "label": "Liability"}, {"href": "#terms", "label": "Subscription"}]}
+  title="Privacy<br/>&amp; legal"
+  intro="The apps you make are yours. Here is exactly what Strux stores, what is sent to AI when you ask for it, and how credits and subscriptions work."
+  toc={[{"href": "#privacy", "label": "Privacy Policy"}, {"href": "#ai", "label": "AI & Your Data"}, {"href": "#terms", "label": "Terms of Service"}, {"href": "#credits", "label": "Pro & Credits"}, {"href": "#contact", "label": "Contact"}]}
 >
     <article id="privacy" class="legal-card">
-      <h2 class="section-title">Data Privacy & Storage</h2>
+      <h2 class="section-title">Privacy Policy</h2>
 
       <div class="box">
-        <h4>LOCAL-FIRST ARCHITECTURE</h4>
-        <p>Strux is designed with security as a priority. The applications, code, and interfaces you create are <strong>stored locally on your device</strong>. We do not have access to your project files.</p>
+        <h4>NO ADS. NO TRACKING. NO SELLING.</h4>
+        <p>Strux has no advertising and does not track you across other apps or websites. We never sell your personal data. Nothing is sent to AI until you agree to it in the app.</p>
       </div>
 
-      <h3>1. Project Data (On Device)</h3>
-      <p>Every app you build, every line of JSON, and every UI layout remains in your device's sandbox storage. Unlike web-based builders, your intellectual property never leaves your phone unless you explicitly choose to export or share it. Currently, there are no community sharing features, ensuring your work remains 100% private.</p>
+      <p>Strux is made by Ashak Studios, Istanbul, Türkiye. We are responsible for the personal data described on this page. You can reach us at <a href="mailto:contact@ashak.co">contact@ashak.co</a>.</p>
 
-      <h3>2. Account Metadata (Secure Cloud)</h3>
-      <p>We use a secure, encrypted cloud infrastructure solely to manage your subscription status and usage quotas. We store the required datas: your anonymous User ID, name, email and your daily credit balance.</p>
-    </article>
+      <h3>1. The Apps You Make</h3>
+      <p>Your projects, and what you save while using them, are stored on your device. If iCloud Drive is turned on for Strux, they are also backed up to your <strong>personal iCloud account</strong>, so they come back on a new iPhone or iPad. iCloud data is managed and protected by Apple. Ashak Studios does not have access to it.</p>
+      <p>Your projects are not uploaded to our servers for storage. A project's content is sent only when you ask the AI to work on it, as explained in <a href="#ai">AI & Your Data</a>.</p>
 
-    <article id="fair-use" class="legal-card">
-      <h2 class="section-title">Fair Usage & Limits</h2>
-      <p>Strux utilizes advanced AI models to help you generate apps from text. To ensure the service remains fast and sustainable for everyone, we enforce specific usage tiers.</p>
-
-      <h3>Free Tier Limits</h3>
-      <p>Users on the Free Tier are provided with <strong>1 (one) AI generation right</strong> to test the capabilities of the system. This allows you to experience the "Text-to-App" feature before committing to a subscription.</p>
-
-      <h3>Pro Tier Limits</h3>
-      <p>Subscribing to Strux Pro unlocks "Unlimited App Creation" in terms of project storage. However, for AI-assisted generation, a fair usage policy applies:</p>
+      <h3>2. What We Store on Our Servers</h3>
+      <p>Strux uses Google Firebase (Authentication, Cloud Firestore and Cloud Functions), which processes this data on our behalf under <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's Firebase privacy terms</a>.</p>
       <ul>
-        <li><strong>Daily Limit:</strong> Pro users are allocated <strong>5 (five) AI generation rights per day</strong>.</li>
-        <li><strong>Reset:</strong> This quota resets automatically every 24 hours.</li>
-        <li><strong>Manual Creation:</strong> You can always create and edit unlimited apps manually without using AI credits.</li>
+        <li><strong>Account:</strong> when you first open Strux, it creates a guest account with a random identifier. If you sign in with Apple or Google, we also store your name and email address. With Apple, you can hide your email.</li>
+        <li><strong>Your first answers:</strong> what you answer and write in the welcome questions, such as who your app is for, your app idea and your occupation. We use them to create your first app and to make Strux better.</li>
+        <li><strong>Welcome steps:</strong> which welcome and subscription screens you saw and when, and your choice about AI.</li>
+        <li><strong>Device details:</strong> device model, iOS version, app version, language, region and time zone.</li>
+        <li><strong>Credits and purchases:</strong> your credit balance, your plan and the transaction numbers Apple gives us. We never receive your card or payment details.</li>
+        <li><strong>AI use:</strong> the date, size, result and cost of each AI request. This record does not contain what you wrote or your images.</li>
+        <li><strong>Technical logs:</strong> short error records that help us fix problems.</li>
       </ul>
+
+      <h3>3. Free AI Request</h3>
+      <p>The free AI request is available once per person and once per device. To check this, we use Apple's <strong>DeviceCheck</strong>, which tells us only whether this device has already used it. It does not tell us who you are. We also keep a one-way code (hash) made from your email address, so the free request is not given twice.</p>
+
+      <h3>4. Permissions</h3>
+      <p>Strux asks for these only when you use a feature that needs them. You can change your choice at any time in iPhone Settings.</p>
+      <ul>
+        <li><strong>Camera and photos:</strong> to add pictures to your apps. Strux only receives the photos you pick or take. They stay on your device and in your iCloud backup, unless you attach them to an AI request.</li>
+        <li><strong>Microphone:</strong> for voice recordings in your apps, and to speak to the AI Designer.</li>
+        <li><strong>Speech recognition:</strong> turns your speech into text. Apple provides this and may process the audio on its servers. We do not receive or keep the audio.</li>
+        <li><strong>Location:</strong> to show where you are on a map in an app you made. It is not sent to us.</li>
+        <li><strong>Face ID:</strong> to unlock an app you made. Apple handles this. We never see your face data.</li>
+        <li><strong>Notifications:</strong> to remind you before a free trial ends. The reminder is created on your device.</li>
+      </ul>
+
+      <h3>5. Why We Use Your Data</h3>
+      <p>We use your data to run Strux and to provide what you ask for and buy (performance of our contract with you), to prevent abuse, fix errors and improve the app (our legitimate interest), and to send content to AI (your consent). We keep purchase records where the law requires it.</p>
+
+      <h3>6. Where Your Data Is Processed</h3>
+      <p>Our service providers may process data in the United States and in other countries outside your own. They process it under their data protection terms.</p>
+
+      <h3>7. How Long We Keep It</h3>
+      <p>We keep your account data for as long as you have an account. When you delete your account, it is deleted as described below.</p>
+
+      <h3>8. Deleting Your Data</h3>
+      <ul>
+        <li><strong>An app you made:</strong> delete it in Strux, and it is also removed from your iCloud backup.</li>
+        <li><strong>Your account:</strong> delete it in Strux Settings under <strong>Delete Account</strong>. Your name, email, welcome answers, welcome steps and remaining credits are deleted from our servers, and the Sign in with Apple connection is ended.</li>
+        <li><strong>What stays:</strong> purchase, subscription and AI cost records, and the one-way email code. Your account identifier is removed from them. They stay so that purchases and free credits are not counted twice.</li>
+        <li><strong>Apps on your device</strong> are not deleted with your account. Delete them in Strux. Backups can be managed in <strong>Settings &gt; [Your Name] &gt; iCloud</strong>.</li>
+      </ul>
+      <p>Deleting your account does not cancel a subscription. Please cancel it in your App Store settings.</p>
+
+      <h3>9. Your Rights</h3>
+      <p>Depending on where you live, for example under the GDPR in Europe or the KVKK in Türkiye, you can ask to see, correct, delete or receive a copy of your data, object to its use, or withdraw your consent. Write to <a href="mailto:contact@ashak.co">contact@ashak.co</a>. You can also complain to your local data protection authority.</p>
+
+      <h3>10. Children</h3>
+      <p>Strux is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal data, contact us and we will delete it.</p>
+
+      <h3>11. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a new "Last updated" date. If we start sending your content to a new AI company, we will update this page and the information in the app.</p>
     </article>
 
-    <article id="liability" class="legal-card">
-      <h2 class="section-title">User Liability & Responsibility</h2>
+    <article id="ai" class="legal-card">
+      <h2 class="section-title">AI & Your Data</h2>
 
       <div class="box">
-        <h4>STRUX IS A TOOL, YOU ARE THE CREATOR</h4>
-        <p>Just like a hammer can build a house or break a window, Strux is a neutral development tool. You are solely responsible for what you build with it.</p>
+        <h4>YOU DECIDE</h4>
+        <p>Strux asks for your permission before anything is sent to AI. You can say no and build without AI, and you can turn AI off at any time in Strux Settings.</p>
       </div>
 
-      <h3>1. Content Responsibility</h3>
-      <p>You agree that you are the sole creator of the applications built within Strux. <strong>Ashak Studios accepts no liability</strong> for the function, content, or intent of the apps you create.</p>
-
-      <h3>2. Prohibited Activities</h3>
-      <p>You strictly agree <strong>NOT</strong> to use Strux to create:</p>
+      <h3>1. What Is Sent</h3>
       <ul>
-        <li>Malicious applications (malware, spyware, viruses).</li>
-        <li>Phishing tools or deceptive interfaces intended to steal user data.</li>
-        <li>Apps that violate local laws or promote illegal activities.</li>
+        <li>What you write or say to the AI, and the choices you make, such as colors and style.</li>
+        <li>Your welcome answers about your app, when your first app is created.</li>
+        <li>The images you attach to a request.</li>
+        <li>The content of the app you are working on: its pages, texts and settings.</li>
       </ul>
-      <p>Any user found creating malicious content will have their access revoked immediately without refund.</p>
+      <p>Your account name and email address are <strong>not</strong> sent. Please don't write passwords, health details or other people's private information in your requests.</p>
+
+      <h3>2. Who Receives It</h3>
+      <ul>
+        <li><strong>Anthropic (Claude)</strong> designs your app and prepares the descriptions for photos and logos. Anthropic's commercial terms say it may not train its models on this content, and it normally deletes it within 30 days, with exceptions for safety and legal reasons. See <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic's commercial terms</a> and <a href="https://privacy.claude.com" target="_blank" rel="noopener">privacy center</a>.</li>
+        <li><strong>fal.ai</strong> passes picture requests to the image model. It receives the picture description and, for a logo, the reference photo if you added one. It may keep request data for a limited time, 90 days by default. See <a href="https://fal.ai/legal/privacy-policy" target="_blank" rel="noopener">fal.ai's privacy policy</a>.</li>
+        <li><strong>Google (Gemini image models)</strong> creates the photos and logos, through fal.ai. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+      </ul>
+      <p>Requests go through our server. We use your content only to answer your request and do not save it in our database. The exception is your welcome answers, which we store as explained above.</p>
+
+      <h3>3. What AI Makes</h3>
+      <p>AI can make mistakes. Check texts, numbers, calculations and pictures before you rely on them, especially for health, money, legal or safety matters. Pictures made by AI do not show real products, places or people, and similar results may be created for other users. Before you use a logo for a business, check that it is not too close to an existing brand.</p>
     </article>
 
     <article id="terms" class="legal-card">
-      <h2 class="section-title">Subscription & Terms</h2>
+      <h2 class="section-title">Terms of Service</h2>
 
-      <h3>1. Strux Pro Subscription</h3>
-      <p>Strux Pro is offered as a monthly subscription service (e.g., $19.99/month) processed entirely by Apple. Upgrading removes all advertisements and unlocks the Pro features listed above.</p>
+      <p>Your use of Strux is governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard Licensed Application End User License Agreement (EULA)</a>, together with the additional terms below. By downloading or using Strux, you agree to these terms.</p>
 
-      <h3>2. Cancellation & Refunds</h3>
+      <h3>1. What Strux Does</h3>
+      <p>Strux lets you design apps and use them <strong>inside Strux</strong> on your iPhone and iPad. At the moment, apps made in Strux cannot be exported or published to the App Store as separate apps.</p>
+
+      <h3>2. Your Content</h3>
+      <p><strong>You own what you make in Strux.</strong> As far as the law and our AI providers' terms allow, this includes what the AI makes for you. The ready-made templates and their photos can be used freely in the apps you make in Strux, but may not be resold or shared as a separate collection. Only add photos, texts and logos that you have the right to use.</p>
+
+      <h3>3. Acceptable Use</h3>
+      <p>You are responsible for the apps you make and how you use them. Please don't use Strux to make:</p>
       <ul>
-        <li><strong>Auto-Renewal:</strong> Your subscription automatically renews unless canceled at least 24 hours before the end of the current period.</li>
-        <li><strong>Cancellation:</strong> You can cancel anytime directly from your iPhone Settings (Apple ID > Subscriptions). You will retain access until the billing cycle ends.</li>
-        <li><strong>Refunds:</strong> All payments are handled by Apple. We (the developers) do not have the ability to issue refunds directly. Please contact Apple Support for billing issues.</li>
+        <li>Anything illegal, or anything that helps others break the law.</li>
+        <li>Fake login pages, scams, or apps that pretend to be another person or company.</li>
+        <li>Hateful, violent or sexual content, or content that harms children.</li>
+        <li>Content that breaks someone else's rights, such as copyright, trademark or privacy.</li>
+      </ul>
+      <p>Don't try to get around credit limits, send automated requests, or copy, reverse engineer or resell Strux. You must also follow the usage rules of our AI providers. We may limit or close accounts that break these rules.</p>
+
+      <h3>4. Availability</h3>
+      <p>The editor and your apps work without a connection. AI features need the internet and depend on other companies, so they can sometimes be slow or unavailable.</p>
+
+      <h3>5. Limitation of Liability</h3>
+      <p>Strux is provided "as is" and "as available". To the maximum extent permitted by law, Ashak Studios is not liable for lost projects or data, for mistakes in AI results, for interruptions, or for indirect or consequential damages arising from your use of Strux or the apps you make with it. Nothing here limits rights that you have by law as a consumer.</p>
+
+      <h3>6. Changes to These Terms</h3>
+      <p>We may update these terms from time to time. Changes will be posted on this page with a new "Last updated" date. Continuing to use Strux after changes means you accept the updated terms.</p>
+    </article>
+
+    <article id="credits" class="legal-card">
+      <h2 class="section-title">Pro & Credits</h2>
+
+      <h3>1. Strux Pro</h3>
+      <ul>
+        <li>Strux Pro is a <strong>monthly</strong> or <strong>yearly</strong> auto-renewable subscription. It gives you unlimited apps and <strong>2,000 AI credits every month</strong>. Prices are shown in the app in your local currency before you buy.</li>
+        <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
+        <li>The subscription renews automatically unless you cancel it at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
+        <li>You can manage or cancel your subscription at any time in <strong>iPhone Settings &gt; [Your Name] &gt; Subscriptions</strong>. If you cancel, you keep Pro until the end of the period you already paid for.</li>
       </ul>
 
-      <h3>3. Contact Us</h3>
-      <p>For support regarding the app functionality: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
+      <h3>2. Free Trial</h3>
+      <p>The yearly plan may include a <strong>3-day free trial</strong> for eligible new subscribers, with 300 AI credits. If you don't cancel at least 24 hours before the trial ends, the yearly subscription begins and is charged to your Apple Account. You can buy a credit pack during the trial if you need more credits.</p>
+
+      <h3>3. AI Credits</h3>
+      <ul>
+        <li>One AI request, such as a new app, a change to your app or a set of logos, costs <strong>100 credits</strong>. The app shows your balance.</li>
+        <li><strong>Monthly credits</strong> come with Pro. They are renewed every month, on the yearly plan too, and unused monthly credits don't carry over.</li>
+        <li><strong>Credit packs</strong> are one-time purchases. Purchased credits are used after your monthly credits, don't expire, and stay in your account if your Pro subscription ends.</li>
+        <li>If a request fails because of us or our AI providers, all credits are given back. If the AI answers an app request but the answer can't be used, for example because the request had no clear meaning, 50 credits are kept and the rest are given back.</li>
+        <li>Credits have no cash value, can't be transferred to another person, and are lost if you delete your account.</li>
+      </ul>
+
+      <h3>4. Restoring Purchases & Refunds</h3>
+      <ul>
+        <li>On a new device, sign in with the same Strux account to get your credits back, and tap <strong>Restore purchases</strong> to get your subscription back.</li>
+        <li><strong>Refunds:</strong> all payments are handled by Apple. We don't have access to your billing information and cannot issue refunds. Please request refunds through <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Apple Support</a>. If Apple refunds a purchase, the credits that came with it are taken back.</li>
+      </ul>
+    </article>
+
+    <article id="contact" class="legal-card">
+      <h2 class="section-title">Contact</h2>
+      <p>For support, privacy requests or questions: <a href="mailto:contact@ashak.co">contact@ashak.co</a></p>
+      <p>Or visit <a href="https://ashak.co/strux">ashak.co/strux</a>.</p>
     </article>
 </LegalLayout>

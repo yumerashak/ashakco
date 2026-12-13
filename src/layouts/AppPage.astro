@@ -11,7 +11,7 @@ interface Props {
 
 const app = getApp(Astro.props.slug);
 const total = String(app.features.length).padStart(2, "0");
-const heroShots = app.features.slice(0, 2);
+const heroShots = app.heroShots ?? app.features.slice(0, 2).map((f) => f.img);
 const showIndex = app.features.length >= 5;
 const idFor = (i: number) => `feature-${i + 1}`;
 
@@ -23,6 +23,7 @@ const more = [
   ...others.filter((a) => !a.isNew && a.category !== app.category),
 ].slice(0, 3);
 
+const frame = app.posters ? "poster" : "phone";
 const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
 ---
 
@@ -56,7 +57,7 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
     <div class="hero__visual" data-reveal style="--delay:.1s">
       {heroShots.map((s, i) => (
         <div class={`phone hero__phone hero__phone--${i}`}>
-          <img src={s.img} alt={i === 0 ? `${app.name} — ${s.title}` : ""} loading="eager" />
+          <img src={s} alt={i === 0 ? `${app.name} — ${plainHeadline}` : ""} loading="eager" />
         </div>
       ))}
     </div>
@@ -69,6 +70,12 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
         {app.features.map((s, i) => <a href={`#${idFor(i)}`} class="toc__item">{s.tag}</a>)}
       </div>
     </nav>
+  )}
+
+  {app.banner && (
+    <section class="wrap banner">
+      <img src={app.banner.img} alt={app.banner.alt} width="2200" height="943" loading="lazy" decoding="async" data-reveal />
+    </section>
   )}
 
   <!-- ============ TRAILER ============ -->
@@ -99,7 +106,7 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
           <p class="body-copy">{s.text}</p>
         </div>
         <div class="row__visual" data-reveal style="--delay:.08s">
-          <div class="phone">
+          <div class={frame}>
             <img src={s.img} alt={`${app.name} — ${s.title}`} loading="lazy" decoding="async" />
           </div>
         </div>
@@ -186,6 +193,16 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
   }
   .toc__item:hover { color: var(--fg); border-color: var(--fg); }
 
+  /* ---------- Banner ---------- */
+  .banner { padding-block: clamp(40px, 5vw, 72px); }
+  .banner img {
+    width: 100%;
+    height: auto;
+    min-height: 260px;
+    object-fit: cover;
+    border-radius: 32px;
+  }
+
   /* ---------- Trailer ---------- */
   .trailer { padding-bottom: clamp(56px, 7vw, 96px); }
   .trailer__frame {
@@ -240,11 +257,11 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; }
-    .hero__visual { height: 520px; max-width: 460px; width: 100%; margin-inline: auto; }
+    .hero__visual { height: auto; aspect-ratio: 1 / 1.36; max-width: 460px; width: 100%; margin-inline: auto; }
     .back { margin-bottom: 16px; }
     .row { grid-template-columns: 1fr; gap: 40px; }
     .row--flip .row__copy, .row--flip .row__visual { order: initial; }
-    .row .phone { max-width: 280px; }
+    .row .phone, .row .poster { max-width: 280px; }
     .toc { flex-direction: column; gap: 12px; }
     .toc__list { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
     .toc__list::-webkit-scrollbar { display: none; }
@@ -253,7 +270,6 @@ const plainHeadline = app.headline.replace(/<br\s*\/?>/g, " ");
   @media (max-width: 640px) {
     .more__grid { grid-template-columns: 1fr; }
     .more__grid > :nth-child(3) { display: flex; }
-    .hero__visual { height: 440px; }
     .hero__phone { width: 60%; }
   }
 </style>

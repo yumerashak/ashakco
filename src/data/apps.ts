@@ -35,6 +35,12 @@ export interface App {
   stores: { appStore?: string | null; googlePlay?: string | null };
   trailerId?: string;
   features: Feature[];
+  /** Feature images are finished posters (own background and phone): no phone frame around them */
+  posters?: boolean;
+  /** Two app screens for the hero; without it the first two feature images are used */
+  heroShots?: string[];
+  /** Wide picture under the hero */
+  banner?: { img: string; alt: string };
   isNew?: boolean;
 }
 
@@ -238,51 +244,57 @@ export const apps: App[] = [
     name: "Strux",
     tag: "Builder",
     category: "tools",
-    desc: "Transforming ideas into native iOS applications.",
-    icon: "/assets/strux-icon.png",
-    headline: "Turn words into<br/>native apps.",
+    desc: "Make your own app without coding. Describe it and AI builds it.",
+    icon: "/assets/strux-v2-icon.png",
+    headline: "Make your own app.<br/>No coding.",
     kicker:
-      "The ultimate iOS app builder. Describe, visualize, and build professional apps with AI.",
-    eyebrow: "AI app builder · iOS",
+      "Describe the app you want and AI builds it, or start from a template. Then change anything with a tap, right on your iPhone or iPad.",
+    eyebrow: "Version 2.0 · iPhone & iPad",
     stores: {
       appStore: "https://apps.apple.com/us/app/strux-ios-app-builder/id6756887617",
     },
+    posters: true,
+    heroShots: ["/assets/strux-v2-hero-1.jpg", "/assets/strux-v2-hero-2.jpg"],
+    banner: {
+      img: "/assets/strux-v2-banner.jpg",
+      alt: "A café app being edited in Strux, surrounded by photos from other apps",
+    },
     features: [
       {
-        img: "/assets/strux-ss-1.jpg",
-        title: "Turn words into apps",
-        text: "Describe your app idea in plain language, and watch the AI Designer build it instantly. No complex coding required to get the first version of your dream app.",
-        tag: "AI designer",
+        img: "/assets/strux-v2-ss-1.jpg",
+        title: "Your own app. No coding.",
+        text: "Make an app for your café, your salon, your students or just for yourself. Strux works on your iPhone and iPad, so you don't need a computer and you never see a line of code.",
+        tag: "No code",
       },
       {
-        img: "/assets/strux-ss-2.jpg",
-        title: "Visualize your ideas",
-        text: "Don't just imagine it—see it. Strux renders your concepts into real screens immediately, helping you validate your UI/UX decisions before committing to development.",
-        tag: "Real-time visualization",
+        img: "/assets/strux-v2-ss-2.jpg",
+        title: "Describe it. AI builds it.",
+        text: "Write what you need in one sentence, in your own language. The AI Designer makes the screens, buttons, lists and photos. Then ask for changes the same way: add a page, change the colors, make it simpler.",
+        tag: "AI Designer",
       },
       {
-        img: "/assets/strux-ss-3.jpg",
-        title: "Create unlimited apps",
-        text: "From map-based utilities to social platforms and games. Manage multiple projects simultaneously in a clean, organized workspace designed for productivity.",
-        tag: "Project management",
+        img: "/assets/strux-v2-ss-3.jpg",
+        title: "Or start from a template",
+        text: "Pick one of 26 finished templates: café menu, salon booking, shop, budget, recipes, travel plan, workout, invitation and more. Change the words, photos and prices and it's yours.",
+        tag: "26 templates",
       },
       {
-        img: "/assets/strux-ss-4.jpg",
-        title: "Start fast with pro templates",
-        text: "Skip the blank canvas anxiety. Choose from a variety of professional templates like Social Media feeds or Professional Networks to jumpstart your development.",
-        tag: "Template library",
-      },
-      {
-        img: "/assets/strux-ss-5.jpg",
-        title: "Intuitive styling. Visual control.",
-        text: "Fine-tune every detail without touching code. Adjust typography, font weights, colors, and alignment using a powerful visual editor that gives you total control.",
+        img: "/assets/strux-v2-ss-4.jpg",
+        title: "Change anything with a tap",
+        text: "Touch a photo, a word or a button and it's selected. Drag it, resize it, crop it, recolor it or swap it. What you see while you edit is exactly what you get.",
         tag: "Visual editor",
       },
       {
-        img: "/assets/strux-ss-6.jpg",
-        title: "60+ powerful UI components",
-        text: "Access a massive library of native iOS components. Drag and drop Maps, Video Players, Avatars, Web Views, and more to build feature-rich applications.",
-        tag: "Component library",
+        img: "/assets/strux-v2-ss-5.jpg",
+        title: "Try it like a real app",
+        text: "Press Play and your app comes alive. Buttons work, lists remember what you add, timers run and pages open. Test an idea the moment you have it.",
+        tag: "Live preview",
+      },
+      {
+        img: "/assets/strux-v2-ss-6.jpg",
+        title: "Make your logo with AI",
+        text: "Choose from 30 styles, add a note or a reference photo, and get four logo ideas at once. Set the one you love as the icon of your app in Strux.",
+        tag: "AI logos",
       },
     ],
   },
@@ -445,37 +457,49 @@ export const apps: App[] = [
     name: "CountryGuessr",
     tag: "Trivia",
     category: "trivia",
-    desc: "Test global knowledge with flags, capitals and borders.",
+    desc: "Spot the country on a real map and fill the world green.",
     icon: "/assets/countryguessr-icon.png",
-    headline: "Read the map.<br/>Name the nation.",
+    headline: "Spot it on the map.<br/>Name the country.",
     kicker:
-      "Real satellite imagery, real borders. Investigate the terrain like a detective and build your streak.",
-    eyebrow: "Cartography series · iOS & Android",
-    stores: { appStore: null, googlePlay: null },
+      "Real satellite maps and every country on Earth. Pick the right name, fill your world map green and climb the global leaderboards.",
+    eyebrow: "Version 3.0 · iPhone & iPad",
+    stores: { appStore: "https://apps.apple.com/app/id6755329267" },
     features: [
       {
         img: "/assets/countryguessr-ss-1.jpg",
-        title: "Real world maps",
-        text: "No cartoons. Explore the world through real satellite imagery and street maps. Pan, zoom, and investigate borders like a detective.",
-        tag: "Satellite imagery",
+        title: "Real maps, not cartoons",
+        text: "Every question is a real satellite map. A country lights up, and you pick its name from four choices. Coastlines, deserts, mountains and borders are your clues.",
+        tag: "Real maps",
       },
       {
         img: "/assets/countryguessr-ss-2.jpg",
-        title: "Identify the nation",
-        text: "Analyze the geography. Is it a coastline? A desert? A jungle? Use your knowledge to pick the correct country from the options.",
-        tag: "Geography quiz",
+        title: "Collect all 200+ countries",
+        text: "Every country you get right turns green on your world map and lands in your passport. The ones you miss come back, so you learn them for good.",
+        tag: "Collect",
       },
       {
         img: "/assets/countryguessr-ss-3.jpg",
-        title: "Tactical hints",
-        text: "Stuck on a tough border? Unlock hints like Region, Flag, or Capital City to narrow down the possibilities.",
-        tag: "Strategic intel",
+        title: "Stages of 10, from easy to tough",
+        text: "Countries come in stages of ten, from the famous ones to the ones nobody remembers. Clear a stage, open a chest and move on. Every wrong answer costs a heart, so think twice.",
+        tag: "Stages",
       },
       {
         img: "/assets/countryguessr-ss-4.jpg",
-        title: "Global leaderboard",
-        text: "Build your streak. Collect every country in your passport. Compete with players worldwide for the highest geo-IQ.",
-        tag: "Rank up",
+        title: "Boosters for the tough ones",
+        text: "Stuck on a tiny island or a twin border? Remove two wrong answers with 50/50, reveal the capital, or skip the country and come back to it later.",
+        tag: "Boosters",
+      },
+      {
+        img: "/assets/countryguessr-ss-5.jpg",
+        title: "Climb the global leaderboards",
+        text: "Your country count goes to Game Center. See where you stand against players around the world on the all-time, monthly and daily rankings.",
+        tag: "Leaderboards",
+      },
+      {
+        img: "/assets/countryguessr-ss-6.jpg",
+        title: "A new challenge every day",
+        text: "Five countries a day, the same for everyone. Keep your streak alive, earn coins and share your score with friends. Play in 76 languages on iPhone and iPad.",
+        tag: "Daily challenge",
       },
     ],
   },
@@ -563,8 +587,8 @@ export const featuredApp = apps.find((a) => a.isNew) ?? apps[0];
 
 /** White bar above the header. Set to `null` to hide it. */
 export const announcement: { slug: string; title: string; text: string; cta: string } | null = {
-  slug: "pexa",
-  title: "PEXA 3.0",
-  text: "chat, edit your photos and restyle anything in one tap",
-  cta: "Discover",
+  slug: "countryguessr",
+  title: "CountryGuessr 3.0",
+  text: "rebuilt from scratch with stages, boosters and a daily challenge",
+  cta: "Play now",
 };
