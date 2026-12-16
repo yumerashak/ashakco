@@ -1,7 +1,7 @@
 ---
 import LegalLayout from "../../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "December 13, 2026";
+const LAST_UPDATED = "December 17, 2026";
 ---
 
 <LegalLayout
@@ -30,18 +30,22 @@ const LAST_UPDATED = "December 13, 2026";
       <p>Strux uses Google Firebase (Authentication, Cloud Firestore and Cloud Functions), which processes this data on our behalf under <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's Firebase privacy terms</a>.</p>
       <ul>
         <li><strong>Account:</strong> when you first open Strux, it creates a guest account with a random identifier. If you sign in with Apple or Google, we also store your name and email address. With Apple, you can hide your email.</li>
-        <li><strong>Your first answers:</strong> what you answer and write in the welcome questions, such as who your app is for, your app idea and your occupation. We use them to create your first app and to make Strux better.</li>
-        <li><strong>Welcome steps:</strong> which welcome and subscription screens you saw and when, and your choice about AI.</li>
+        <li><strong>Your first answers:</strong> what you choose and write in the welcome questions: your goal, who your app is for, your app idea, your app's name, the style you pick, the number of photos you add (not the photos themselves), your experience with making apps and the tools you tried before, what holds you back, how much time you have each week, your occupation, your age range and how you heard about Strux. We use them to create your first app and to make Strux better.</li>
+        <li><strong>Welcome and subscription steps:</strong> which welcome and subscription screens you saw, when, and how long you stayed on each; when you went back a step; what you tapped on the subscription screen (for example viewing the plans, starting, cancelling or restoring a purchase, and whether a purchase failed); whether your first app was created and how long it took; your choice about AI; and when the sign-in, language and rating prompts were opened or used.</li>
+        <li><strong>Account activity:</strong> when your account was created and when you last used Strux.</li>
         <li><strong>Device details:</strong> device model, iOS version, app version, language, region and time zone.</li>
-        <li><strong>Credits and purchases:</strong> your credit balance, your plan and the transaction numbers Apple gives us. We never receive your card or payment details.</li>
+        <li><strong>Credits and purchases:</strong> your credit balance, your plan, the transaction numbers Apple gives us, and a record of any free credits we give you. We never receive your card or payment details.</li>
         <li><strong>AI use:</strong> the date, size, result and cost of each AI request. This record does not contain what you wrote or your images.</li>
         <li><strong>Technical logs:</strong> short error records that help us fix problems.</li>
       </ul>
 
-      <h3>3. Free AI Request</h3>
+      <h3>3. Who Sees This Data</h3>
+      <p>Only Ashak Studios, the developer of Strux, can see the data listed above, in a private tool. We look at it in summary (for example, how many people finish the welcome screens) and, when needed, record by record (for example, the steps of one account), to understand where Strux is unclear, fix problems and improve the app. We do not use it for advertising, we do not use it to contact you for marketing, and we do not share or sell it. Your projects and the photos you add are not part of it.</p>
+
+      <h3>4. Free AI Request</h3>
       <p>The free AI request is available once per person and once per device. To check this, we use Apple's <strong>DeviceCheck</strong>, which tells us only whether this device has already used it. It does not tell us who you are. We also keep a one-way code (hash) made from your email address, so the free request is not given twice.</p>
 
-      <h3>4. Permissions</h3>
+      <h3>5. Permissions</h3>
       <p>Strux asks for these only when you use a feature that needs them. You can change your choice at any time in iPhone Settings.</p>
       <ul>
         <li><strong>Camera and photos:</strong> to add pictures to your apps. Strux only receives the photos you pick or take. They stay on your device and in your iCloud backup, unless you attach them to an AI request.</li>
@@ -52,31 +56,31 @@ const LAST_UPDATED = "December 13, 2026";
         <li><strong>Notifications:</strong> to remind you before a free trial ends. The reminder is created on your device.</li>
       </ul>
 
-      <h3>5. Why We Use Your Data</h3>
-      <p>We use your data to run Strux and to provide what you ask for and buy (performance of our contract with you), to prevent abuse, fix errors and improve the app (our legitimate interest), and to send content to AI (your consent). We keep purchase records where the law requires it.</p>
+      <h3>6. Why We Use Your Data</h3>
+      <p>We use your data to run Strux and to provide what you ask for and buy (performance of our contract with you), to prevent abuse, fix errors and improve the app, including looking at the welcome answers and steps described above (our legitimate interest), and to send content to AI (your consent). You can object to this use at any time by writing to us. We keep purchase records where the law requires it.</p>
 
-      <h3>6. Where Your Data Is Processed</h3>
+      <h3>7. Where Your Data Is Processed</h3>
       <p>Our service providers may process data in the United States and in other countries outside your own. They process it under their data protection terms.</p>
 
-      <h3>7. How Long We Keep It</h3>
-      <p>We keep your account data for as long as you have an account. When you delete your account, it is deleted as described below.</p>
+      <h3>8. How Long We Keep It</h3>
+      <p>We keep your account data, including your welcome answers and steps, until you delete your account. When you delete it, they are deleted as described below and can no longer be seen or analyzed. Technical logs are deleted automatically after about 30 days.</p>
 
-      <h3>8. Deleting Your Data</h3>
+      <h3>9. Deleting Your Data</h3>
       <ul>
         <li><strong>An app you made:</strong> delete it in Strux, and it is also removed from your iCloud backup.</li>
-        <li><strong>Your account:</strong> delete it in Strux Settings under <strong>Delete Account</strong>. Your name, email, welcome answers, welcome steps and remaining credits are deleted from our servers, and the Sign in with Apple connection is ended.</li>
+        <li><strong>Your account:</strong> delete it in Strux Settings under <strong>Delete Account</strong>. Your name, email, welcome answers, welcome and subscription steps and remaining credits are deleted from our servers, and the Sign in with Apple connection is ended.</li>
         <li><strong>What stays:</strong> purchase, subscription and AI cost records, and the one-way email code. Your account identifier is removed from them. They stay so that purchases and free credits are not counted twice.</li>
         <li><strong>Apps on your device</strong> are not deleted with your account. Delete them in Strux. Backups can be managed in <strong>Settings &gt; [Your Name] &gt; iCloud</strong>.</li>
       </ul>
       <p>Deleting your account does not cancel a subscription. Please cancel it in your App Store settings.</p>
 
-      <h3>9. Your Rights</h3>
+      <h3>10. Your Rights</h3>
       <p>Depending on where you live, for example under the GDPR in Europe or the KVKK in Türkiye, you can ask to see, correct, delete or receive a copy of your data, object to its use, or withdraw your consent. Write to <a href="mailto:contact@ashak.co">contact@ashak.co</a>. You can also complain to your local data protection authority.</p>
 
-      <h3>10. Children</h3>
+      <h3>11. Children</h3>
       <p>Strux is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal data, contact us and we will delete it.</p>
 
-      <h3>11. Changes to This Policy</h3>
+      <h3>12. Changes to This Policy</h3>
       <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a new "Last updated" date. If we start sending your content to a new AI company, we will update this page and the information in the app.</p>
     </article>
 
